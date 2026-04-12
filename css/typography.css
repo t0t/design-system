@@ -145,8 +145,8 @@ blockquote footer {
 /* Altura de línea */
 .text-relaxed { line-height: var(--line-height-relaxed); }
 
-/* DEPRECATED - Solo queda .text-xs (en uso en layout.css) */
-.text-xs { font-size: var(--text-small); /* TODO: Migrar a --text-small */ }
+/* Legacy — clase mantenida por compatibilidad. Mapea a --text-small. */
+.text-xs { font-size: var(--text-small); }
 
 /* ==========================================================================
    COMPONENTES TIPOGRÁFICOS ESPECÍFICOS
@@ -156,7 +156,7 @@ blockquote footer {
   background-color: var(--color-surface-secondary);
   padding: var(--space-6);
   border-radius: 0; /* Geometría limpia estilo Sergio Forés */
-  border: 1px solid var(--color-gray-200);
+  border: var(--border-width-thin) solid var(--color-gray-200);
 }
 
 .typography-group h4 {
@@ -164,7 +164,7 @@ blockquote footer {
   margin-bottom: var(--space-4);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
-  border-bottom: 1px solid var(--color-gray-300);
+  border-bottom: var(--border-width-thin) solid var(--color-gray-300);
   padding-bottom: var(--space-2);
 }
 
@@ -179,7 +179,7 @@ blockquote footer {
   font-size: var(--text-small);
   background-color: var(--color-surface-tertiary);
   padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--color-cyan);
+  border-left: var(--border-width-medium) solid var(--color-cyan);
   border-radius: 0; /* Geometría limpia */
 }
 

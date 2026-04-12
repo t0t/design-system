@@ -9,9 +9,9 @@
  *
  * 1. tokens.css     → layer(tokens)     - Variables núcleo (colores, espaciado, tipografía)
  * 2. typography.css → layer(base)       - Universal reset + sistema tipográfico 3 tamaños
- * 3. layout.css     → layer(layout)     - Grids, containers y layout system
- * 4. components.css → layer(components) - Componentes UI reutilizables
- * 5. utilities.css  → layer(utilities)  - Helpers y clases utilitarias
+ * 3. layout.css     → layer(layout)     - Grids, containers y layout system (sin :root — vars en tokens)
+ * 4. components.css → layer(components) - Componentes UI reutilizables (sin :root — vars en tokens)
+ * 5. utilities.css  → layer(utilities)  - Helpers, showcase demos y clases utilitarias
  */
 
 /* ==========================================================================

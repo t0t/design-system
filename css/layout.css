@@ -58,11 +58,11 @@
     min-width: 100% ;
   }
   
-  /* Tipografía compacta */
+  /* Tipografía compacta — usa --text-small (3 tamaños únicos) */
   .sub-grid > div,
   .sub-grid > div strong {
-    font-size: 0.75rem ;
-    line-height: 1.3 ;
+    font-size: var(--text-small) ;
+    line-height: var(--line-height-tight) ;
   }
   
   /* Espaciado reducido */
@@ -82,14 +82,7 @@
    CONTAINER SYSTEM - 3 ESCALAS CONSONANTES
    ========================================================================== */
 
-/* LAYOUT & CONTAINER - SISTEMA 3 ESCALAS CONSONANTES */
-:root {
-  --container-max-width: 1236px;           /* φ⁵ × base × 18 = 1236px */
-  --container-max-width-narrow: 50rem;     /* 800px = 50 × base - Contenido Hero */
-  --container-padding-compact: 0;          /* ESCALA COMPACTA: Sin respiración */
-  --container-padding-standard: var(--space-6);  /* ESCALA ESTÁNDAR: φ = 1.618rem */
-  --container-padding-wide: var(--space-2xl);    /* ESCALA AMPLIA: φ³ = 4.236rem */
-}
+/* LAYOUT & CONTAINER — variables en tokens.css §Layout — containers */
 
 .container {
   width: 100%;
@@ -351,14 +344,7 @@
    GRID AVANZADO - SISTEMA Y PROYECTOS
    ========================================================================== */
 
-/* GRID COLUMNS RESPONSIVOS - CONSONANCIA SISTÉMICA FRACTAL */
-:root {
-  --project-grid-columns-mobile: repeat(auto-fit, minmax(300px, 1fr));   /* Base: 300px consonante */
-  --project-grid-columns-tablet: repeat(auto-fit, minmax(350px, 1fr));   /* Tablet: 350px consonante */
-  --project-grid-columns-desktop: repeat(auto-fit, minmax(400px, 1fr));  /* Desktop: 400px consonante */
-  --project-grid-columns-ultra: repeat(auto-fit, minmax(420px, 1fr));    /* Ultra: 420px consonante */
-  --project-grid-gap: var(--space-xl); /* CONSONANCIA PERFECTA: gap = margin horizontal */
-}
+/* GRID COLUMNS RESPONSIVOS — variables en tokens.css §Layout — grid system */
 
 /* Sistema Grid - CONSONANCIA SISTÉMICA APLICADA */
 .sistema-grid {
@@ -366,7 +352,7 @@
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* CONSONANTE: 250px base */
   gap: var(--space-xl);               /* Gap interno consonante */
   margin: 0 var(--space-xl);          /* Respiración horizontal = gap */
-  margin-bottom: var(--essence-space); /* Separación de sección */
+  margin-bottom: var(--space-16); /* Separación de sección */
   grid-template-rows: auto auto auto; /* CLAUDE.md compliant: nunca 1fr */
   justify-items: stretch;
   align-content: start;
@@ -655,12 +641,12 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
 .typography-group:nth-of-type(3) .sub-grid > div:nth-child(5) strong { font-weight: var(--font-weight-bold); }     /* Bold */
 
 /* Espaciado y Ritmo - Letter spacing y line height diferenciados */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(1) strong { letter-spacing: -0.02em; }    /* Tight */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(2) strong { letter-spacing: 0; }          /* Normal */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(3) strong { letter-spacing: 0.05em; }     /* Wide */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(4) strong { line-height: 1.2; }           /* Line 1.2 */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(5) strong { line-height: 1.5; }           /* Line 1.5 */
-.typography-group:nth-of-type(4) .sub-grid > div:nth-child(6) strong { line-height: 1.625; }         /* Line 1.625 */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(1) strong { letter-spacing: var(--letter-spacing-tight); }    /* Tight = -0.02em */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(2) strong { letter-spacing: var(--letter-spacing-normal); }   /* Normal = 0 */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(3) strong { letter-spacing: var(--letter-spacing-wide); }     /* Wide = 0.02em */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(4) strong { line-height: var(--line-height-tight); }           /* 1.2 */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(5) strong { line-height: var(--line-height-normal); }          /* 1.5 */
+.typography-group:nth-of-type(4) .sub-grid > div:nth-child(6) strong { line-height: var(--line-height-relaxed); }         /* 1.625 */
 
 .sub-grid > div .text-xs {
   color: var(--color-text-secondary);
@@ -679,20 +665,20 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
   .sub-grid > div {
     min-height: var(--space-6);            /* Altura reducida para móvil */
     padding: var(--space-1);
-    font-size: var(--text-xs) ; /* Reset font-size base para móvil */
+    font-size: var(--text-small) ; /* Reset font-size base para móvil */
   }
   
   .sub-grid > div strong {
-    font-size: var(--text-xs) ; /* Reset todos los strong en móvil */
+    font-size: var(--text-small) ; /* Reset todos los strong en móvil */
   }
   
   .sub-grid > div .text-xs {
-    font-size: 0.625rem;                   /* Extra pequeño pero legible */
+    font-size: var(--text-small);           /* 3 tamaños únicos — sin excepciones */
   }
   
   /* Reset específico para elementos con font-size inline o tipografía específica */
   .typography-group .sub-grid > div strong {
-    font-size: var(--text-xs) ; /* Override todas las reglas específicas */
+    font-size: var(--text-small) ; /* Override todas las reglas específicas */
   }
 }
 
@@ -701,7 +687,7 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
   .sub-grid {
     grid-template-columns: repeat(5, 1fr); /* En móviles muy pequeños: 5 columnas fijas */
     grid-auto-rows: minmax(var(--space-4), auto); /* Filas aún más compactas */
-    gap: 2px;                              /* Gap mínimo */
+    gap: var(--space-1);                    /* Gap mínimo */
   }
 }
 

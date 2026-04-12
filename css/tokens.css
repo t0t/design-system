@@ -27,6 +27,10 @@
  *   9. Shadows         — elevación xs..xl
  *  10. Transitions     — duraciones y curvas
  *  11. Breakpoints     — referencia (no usados en @media, ver nota)
+ *  12. Spacing fluido  — --gap, --pad (variantes de proyecto)
+ *  13. Media           — aspect-ratio, object-fit
+ *  14. Layout          — containers, grid system, navegación
+ *  15. Aliases         — tipográficos, de peso, cromáticos
  *
  * Documentación extensa: docs/audit-design-system-2026-04-07.md
  * Auditoría de contraste: docs/audit-accessibility-2026-04-07.md
@@ -258,16 +262,36 @@
   --object-fit-cover: cover;
   --object-fit-contain: contain;
 
-  /* ── Letter Spacing — display ──────────────── */
+  /* ── Letter Spacing — display y caps ─────────── */
   --letter-spacing-display: 0.35em;
+  --letter-spacing-caps: 0.1em;    /* uppercase en nav/logo — entre wide y display */
 
   /* ── Aliases tipográficos (semánticos) ──────── */
   --font-size-display: var(--text-large);
   --font-size-heading: var(--text-medium);
   --font-size-body: var(--text-small);
 
-  /* ── Alias de peso ─────────────────────────── */
-  --font-weight-regular: var(--font-weight-medium);
+  /* ── Alias de peso (regular = normal = 400) ── */
+  --font-weight-regular: var(--font-weight-normal);
+
+  /* ── Layout — containers ───────────────────── */
+  --container-max-width: 1236px;
+  --container-max-width-narrow: 50rem;
+  --container-padding: var(--space-6);           /* default = standard */
+  --container-padding-compact: 0;
+  --container-padding-standard: var(--space-6);
+  --container-padding-wide: var(--space-2xl);
+
+  /* ── Layout — grid system ──────────────────── */
+  --project-grid-columns-mobile: repeat(auto-fit, minmax(300px, 1fr));
+  --project-grid-columns-tablet: repeat(auto-fit, minmax(350px, 1fr));
+  --project-grid-columns-desktop: repeat(auto-fit, minmax(400px, 1fr));
+  --project-grid-columns-ultra: repeat(auto-fit, minmax(420px, 1fr));
+  --project-grid-gap: var(--space-xl);
+
+  /* ── Navegación ────────────────────────────── */
+  --nav-height-offset: var(--space-2xl);
+  --nav-padding-h: var(--space-6);
 
   /* ── Aliases cromáticos (directos) ─────────── */
   --color-bg: var(--color-surface-primary);

@@ -2,7 +2,7 @@
    SHOWCASE SYSTEM - TESTING Y DEMOS
    ========================================================================== */
 
-/* Espaciado Sistema 8px Completo - Grid 2 Columnas Consonante */
+/* Espaciado — escala áurea completa — Grid 2 Columnas */
 .spacing-complete-showcase {
   display: grid;
   grid-template-columns: repeat(2, 1fr);  /* 2 columnas equilibradas */
@@ -181,7 +181,7 @@
 
 /* PADDING UTILITIES - 3 escalas consonantes con variables del sistema */
 .p0 {
-  padding: 0px;                           /* Sin padding - reset completo */
+  padding: 0;                              /* Sin padding - reset completo */
 }
 
 .p3 {
@@ -190,10 +190,10 @@
 
 /* MARGIN UTILITIES - 3 escalas consonantes con variables del sistema */
 .m0 {
-  margin: 0px;                            /* Sin margin - reset completo */
+  margin: 0;                               /* Sin margin - reset completo */
 }
 .pt2 { padding-top: var(--space-xl); }
 .pb2 { padding-bottom: var(--space-xl); }
 
-.mb0 { margin-bottom: 0px; }
+.mb0 { margin-bottom: 0; }
 .mb1 { margin-bottom: var(--space-3); }

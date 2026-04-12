@@ -72,8 +72,8 @@
 }
 
 .btn:focus {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 2px;
+  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline-offset: var(--border-width-medium);
 }
 
 .btn:disabled,
@@ -313,9 +313,9 @@
 
 /* Custom logo styling - Maintains dynamic behavior */
 .pageheader__logo--custom {
-  font-weight: 600 ;
-  font-size: 1.125rem ; /* Aumentado de 0.875rem a 1.125rem */
-  letter-spacing: 0.1em ;
+  font-weight: var(--font-weight-semibold) ;
+  font-size: var(--text-small) ;
+  letter-spacing: var(--letter-spacing-caps) ;
   text-transform: uppercase ;
 }
 
@@ -508,9 +508,9 @@
 /* Enlaces principales del dropdown - mismo estilo que logo */
 .menu__item--dropdown > .menu__link {
   text-transform: uppercase;
-  font-weight: 600;
-  font-size: 1.125rem;
-  letter-spacing: 0.1em;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-small);
+  letter-spacing: var(--letter-spacing-caps);
 }
 
 .menu__link:hover,
@@ -534,8 +534,8 @@
 }
 
 .menu__toggle:focus {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 2px;
+  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline-offset: var(--border-width-medium);
 }
 
 .menu__icon {
@@ -800,10 +800,7 @@
    HEADER Y NAVEGACIÓN (LEGACY - Mantener por compatibilidad)
    ========================================================================== */
 
-:root {
-  --nav-height-offset: var(--space-2xl); /* Misma altura que header y grid gap */
-  --nav-padding-h: var(--space-6);       /* φ = 1.618rem */
-}
+/* Navegación — variables en tokens.css §Navegación */
 
 .header-master {
   position: sticky;
@@ -1526,8 +1523,8 @@
 }
 
 .back-to-top:focus {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 2px;
+  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline-offset: var(--border-width-medium);
 }
 
 /* ==========================================================================
@@ -1539,8 +1536,8 @@ a:focus,
 input:focus,
 textarea:focus,
 .btn:focus {
-  outline: 2px solid var(--color-accent-primary);
-  outline-offset: 2px;
+  outline: var(--border-width-medium) solid var(--color-accent-primary);
+  outline-offset: var(--border-width-medium);
 }
 
 /* ==========================================================================
@@ -2045,7 +2042,7 @@ table {
 }
 
 th, td {
-  border: 1px solid var(--color-gray-300);
+  border: var(--border-width-thin) solid var(--color-gray-300);
   padding: var(--space-3);
   text-align: left;
 }
@@ -2101,9 +2098,9 @@ a {
 }
 
 .c-scroll-top__text {
-  font-size: 0.6em;
+  font-size: 0.6em; /* proporcional al padre — micro-texto dentro de botón circular */
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
   writing-mode: vertical-rl;
   transform: rotate(180deg);

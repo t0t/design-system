@@ -510,35 +510,92 @@
 
             <div class="grid-flex">
 
-                <!-- Botones -->
+                <!-- Botones — todas las variantes del sistema -->
                 <div class="grid">
                     <h3>Botones</h3>
-                    <button class="btn btn--primary">Botón Primario</button>
-                    <button class="btn btn--secondary">Botón Secundario</button>
-                    <button class="btn btn--ghost">Botón Ghost</button>
+                    <button class="btn btn--primary">Primario</button>
+                    <button class="btn btn--secondary">Secundario</button>
+                    <button class="btn btn--ghost">Ghost</button>
+                    <button class="btn btn--primary btn--fixed">Ancho fijo</button>
                     <button class="btn btn--cta-hero">CTA Hero</button>
-                    <button class="btn btn--back-to-top" title="Scroll to Top">
+                    <button class="btn btn--back-to-top" title="Back to Top">
                         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
                             <polyline points="9,18 15,12 9,6" />
                         </svg>
                     </button>
-                    <button class="btn btn--circular" title="Botón Circular">
+                    <button class="btn btn--circular" title="Circular">
                         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
                             <circle cx="12" cy="12" r="10"/>
                             <line x1="12" y1="8" x2="12" y2="16"/>
                             <line x1="8" y1="12" x2="16" y2="12"/>
                         </svg>
                     </button>
+                    <button class="btn btn--primary" disabled>Deshabilitado</button>
                 </div>
                 
+                <!-- Formulario — inputs, select, textarea, checkbox, radio -->
                 <div>
                 <h3>Formulario</h3>
                 <form class="form form--constrained">
                     <div class="form__field">
-                        <label for="nombre" class="form__label">Nombre:</label>
+                        <label for="nombre" class="form__label">Nombre</label>
                         <input type="text" id="nombre" class="form__input" placeholder="Tu nombre">
                     </div>
-                    <button class="btn btn--primary" type="submit">Enviar</button>
+                    <div class="form__field">
+                        <label for="email" class="form__label">Email</label>
+                        <input type="email" id="email" class="form__input" placeholder="tu@email.com">
+                    </div>
+                    <div class="form__field">
+                        <label for="proyecto" class="form__label">Tipo de proyecto</label>
+                        <select id="proyecto" class="form__select">
+                            <option value="">Seleccionar...</option>
+                            <option value="web">Sitio web</option>
+                            <option value="app">Aplicación</option>
+                            <option value="ds">Design system</option>
+                        </select>
+                    </div>
+                    <div class="form__field">
+                        <label for="mensaje" class="form__label">Mensaje</label>
+                        <textarea id="mensaje" class="form__textarea" placeholder="Describe tu proyecto"></textarea>
+                    </div>
+                    <fieldset class="form__fieldset">
+                        <legend>Plataforma</legend>
+                        <div class="form__options">
+                            <label class="form__radio">
+                                <input type="radio" name="plataforma" value="desktop" checked>
+                                Desktop
+                            </label>
+                            <label class="form__radio">
+                                <input type="radio" name="plataforma" value="mobile">
+                                Mobile
+                            </label>
+                            <label class="form__radio">
+                                <input type="radio" name="plataforma" value="ambas">
+                                Ambas
+                            </label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form__fieldset">
+                        <legend>Módulos</legend>
+                        <div class="form__options">
+                            <label class="form__checkbox">
+                                <input type="checkbox" name="modulos" value="tokens" checked>
+                                Tokens CSS
+                            </label>
+                            <label class="form__checkbox">
+                                <input type="checkbox" name="modulos" value="tipografia">
+                                Tipografía
+                            </label>
+                            <label class="form__checkbox">
+                                <input type="checkbox" name="modulos" value="componentes">
+                                Componentes
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                        <button class="btn btn--primary" type="submit">Enviar</button>
+                        <button class="btn btn--secondary" type="reset">Limpiar</button>
+                    </div>
                 </form>
                 </div>
             </div>
@@ -680,7 +737,7 @@
             </div>
         </section>
 
-        <hr class="separator--wide">
+        <!-- <hr class="separator--wide"> -->
 
         <!-- Code Windows — syntax highlighting CSS puro -->
         <section id="codigo" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
@@ -800,11 +857,11 @@
                         </div>
                     </div>
 
-                    <!-- Scroll to Top real -->
+                    <!-- Scroll to Top — showcase del componente circular -->
                     <div>
                         <h3>Scroll to Top</h3>
-                        <p style="margin-bottom: var(--space-4);">Componente flotante con animación <code>bounce-up</code> y transición <code>fade + translateY</code>.</p>
-                        <div style="position: relative; background: var(--color-gray-100); border-radius: var(--border-radius-base); padding: var(--space-8); min-height: var(--space-24);">
+                        <p style="margin-bottom: var(--space-4);">Botón circular fijo — aparece al hacer scroll. Cyan sobre negro al hover.</p>
+                        <div style="position: relative; background: var(--color-gray-100); padding: var(--space-8); min-height: var(--space-24);">
                             <button class="c-scroll-top is-visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" aria-label="Volver al inicio">
                                 <div class="c-scroll-top__text">Top</div>
                                 <div class="c-scroll-top__line"></div>
@@ -813,6 +870,36 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <hr class="separator">
+
+        <!-- Slider — carrusel de imágenes con navegación JS -->
+        <section id="slider" class="section pt2 pb2">
+            <header class="section__header">
+                <h2 class="section__title">Slider</h2>
+                <p class="section__subtitle">Carrusel con <code>translateX</code> en píxeles absolutos. Click en mitad izquierda/derecha para navegar.</p>
+            </header>
+            <div class="container-master">
+                <div class="c-slider" style="aspect-ratio: 16/9;" data-slider>
+                    <div class="c-slider__track" data-track>
+                        <div class="c-slider__slide">
+                            <img src="assets/images/abstract-1.jpg" alt="Composición abstracta">
+                        </div>
+                        <div class="c-slider__slide">
+                            <img src="assets/images/geometric-1.jpg" alt="Geometría">
+                        </div>
+                        <div class="c-slider__slide">
+                            <img src="assets/images/img-040.jpeg" alt="Proceso de diseño">
+                        </div>
+                        <div class="c-slider__slide">
+                            <img src="assets/images/img-015.jpeg" alt="Diseño minimalista">
+                        </div>
+                    </div>
+                    <button class="c-slider__prev" aria-label="Slide anterior" data-prev></button>
+                    <button class="c-slider__next" aria-label="Slide siguiente" data-next></button>
                 </div>
             </div>
         </section>
@@ -911,13 +998,31 @@
         </div>
     </footer>
 
-    <!-- Back to Top -->
-    <button class="back-to-top" onclick="scrollToTop()">
-        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
-            height="14" style="transform: rotate(-90deg);">
-            <polyline points="9,18 15,12 9,6" />
+    <!-- Back to Top — botón circular fijo -->
+    <button class="back-to-top back-to-top--visible" onclick="scrollToTop()">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
+            <polyline points="9,18 15,12 9,6"></polyline>
         </svg>
     </button>
+
+    <!-- Slider JS — translateX en píxeles absolutos (offsetWidth) -->
+    <script>
+    (function() {
+        const slider = document.querySelector('[data-slider]');
+        if (!slider) return;
+        const track = slider.querySelector('[data-track]');
+        const slides = track.children;
+        let current = 0;
+
+        function go(index) {
+            current = ((index % slides.length) + slides.length) % slides.length;
+            track.style.transform = 'translateX(-' + (current * slider.offsetWidth) + 'px)';
+        }
+
+        slider.querySelector('[data-prev]').addEventListener('click', function() { go(current - 1); });
+        slider.querySelector('[data-next]').addEventListener('click', function() { go(current + 1); });
+    })();
+    </script>
 </body>
 
 </html>

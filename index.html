@@ -11,7 +11,7 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon.svg">
 
     <!-- Sistema de Diseño Atómico - Arquitectura Modular -->
-    <link rel="stylesheet" href="css/design-system.css?v=13">
+    <link rel="stylesheet" href="css/design-system.css?v=14">
 
     <!-- JavaScript - Navegación inteligente CLAUDE.md compliant -->
     <script src="js/claude-navigation.js" defer></script>
@@ -113,6 +113,12 @@
                                 </li>
                                 <li class="menu__item">
                                     <a href="#features" class="menu__link">Features</a>
+                                </li>
+                                <li class="menu__item">
+                                    <a href="#codigo" class="menu__link">Código</a>
+                                </li>
+                                <li class="menu__item">
+                                    <a href="#interactivos" class="menu__link">Interactivos</a>
                                 </li>
                             </ul>
                         </li>
@@ -473,34 +479,34 @@
             </header>
 
             <!-- GRID-FLEX: Layout principal para tipos de grid -->
-            <div class="grid-flex" style="border: 4px dashed var(--color-magenta); background: rgba(255, 0, 255, 0.05);">
+            <div class="grid-flex" style="border: var(--border-width-thick) dashed var(--color-magenta); background: color-mix(in srgb, var(--color-magenta) 5%, transparent);">
 
                 <!-- Grid Header - Ocupa doble espacio -->
-                <div class="grid-flex__header" style="border: 2px solid var(--color-black); background: rgba(0, 0, 0, 0.05); padding: var(--space-xl);">
+                <div class="grid-flex__header" style="border: var(--border-width-medium) solid var(--color-black); background: color-mix(in srgb, var(--color-black) 5%, transparent); padding: var(--space-xl);">
                     <h4>Grid Container (Magenta)</h4>
                     <p>Header Element (Negro) - Ocupa 2 columnas automáticamente</p>
                 </div>
 
                 <!-- Grid Elemento 1 -->
-                <div style="border: 2px solid var(--color-cyan); background: rgba(0, 255, 255, 0.05); padding: var(--space-xl);">
+                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
                     <h4>Grid Item 1</h4>
                     <p>Elemento estándar (Cyan) - Se adapta automáticamente</p>
                 </div>
 
                 <!-- Grid Elemento 2 -->
-                <div style="border: 2px solid var(--color-cyan); background: rgba(0, 255, 255, 0.05); padding: var(--space-xl);">
+                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
                     <h4>Grid Item 2</h4>
                     <p>Auto-fit minmax(250px, 1fr) - Responsive inteligente</p>
                 </div>
 
                 <!-- Grid Elemento 3 -->
-                <div style="border: 2px solid var(--color-cyan); background: rgba(0, 255, 255, 0.05); padding: var(--space-xl);">
+                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
                     <h4>Grid Item 3</h4>
                     <p>Gap φ = 1.618rem - Consonancia matemática</p>
                 </div>
 
                 <!-- Grid Elemento 4 -->
-                <div style="border: 2px solid var(--color-cyan); background: rgba(0, 255, 255, 0.05); padding: var(--space-xl);">
+                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
                     <h4>Grid Item 4</h4>
                     <p>Mobile → Tablet → Desktop - Breakpoints fluidos</p>
                 </div>
@@ -683,7 +689,184 @@
 
             </section>
 
-        <!-- Variables showcase eliminado en v3.0.0 — reemplazado por showcase.html -->
+        <!-- Blockquote + Separadores — respiración visual -->
+        <section class="section pt2 pb2">
+            <div class="container-master">
+                <blockquote>
+                    <p>Un sistema de diseño no es una librería de componentes. Es una decisión sobre qué merece existir
+                        y qué no. Todo lo que sobra es ruido; todo lo que falta es deuda.</p>
+                    <footer>— Principio fundacional del sistema</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <hr class="separator--wide">
+
+        <!-- Code Windows — syntax highlighting CSS puro -->
+        <section id="codigo" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+            <header class="section__header">
+                <h2 class="section__title">Código como Componente</h2>
+                <p class="section__subtitle">Ventanas de código con syntax highlighting CSS puro — cero JavaScript.</p>
+            </header>
+
+            <div class="container-master">
+                <div class="grid grid--2-col">
+                    <div class="c-code">
+                        <div class="c-code__header">
+                            <div class="c-code__dots">
+                                <span class="c-code__dot"></span>
+                                <span class="c-code__dot"></span>
+                                <span class="c-code__dot"></span>
+                            </div>
+                            <span class="c-code__title">tokens.css</span>
+                        </div>
+                        <div class="c-code__body">
+                            <pre><code><span class="c-code__comment">/* Fuente única de verdad */</span>
+<span class="c-code__tag">:root</span> {
+  <span class="c-code__property">--text-large</span>: <span class="c-code__value">clamp(2.618rem, calc(2.4rem + 1.09vw), 3.236rem)</span>;
+  <span class="c-code__property">--text-medium</span>: <span class="c-code__value">clamp(1.618rem, calc(1.5rem + 0.59vw), 1.927rem)</span>;
+  <span class="c-code__property">--text-small</span>: <span class="c-code__value">clamp(0.875rem, calc(0.85rem + 0.3vw), 1.05rem)</span>;
+
+  <span class="c-code__property">--color-cyan</span>: <span class="c-code__value">#00FFFF</span>;
+  <span class="c-code__property">--color-magenta</span>: <span class="c-code__value">#FF00FF</span>;
+  <span class="c-code__property">--color-yellow</span>: <span class="c-code__value">#FFFF00</span>;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="c-code">
+                        <div class="c-code__header">
+                            <div class="c-code__dots">
+                                <span class="c-code__dot"></span>
+                                <span class="c-code__dot"></span>
+                                <span class="c-code__dot"></span>
+                            </div>
+                            <span class="c-code__title">componente.html</span>
+                        </div>
+                        <div class="c-code__body">
+                            <pre><code>&lt;<span class="c-code__tag">article</span> <span class="c-code__property">class</span>=<span class="c-code__string">"card"</span>&gt;
+  &lt;<span class="c-code__tag">div</span> <span class="c-code__property">class</span>=<span class="c-code__string">"card__header"</span>&gt;
+    &lt;<span class="c-code__tag">h3</span> <span class="c-code__property">class</span>=<span class="c-code__string">"card__title"</span>&gt;Título&lt;/<span class="c-code__tag">h3</span>&gt;
+  &lt;/<span class="c-code__tag">div</span>&gt;
+  &lt;<span class="c-code__tag">div</span> <span class="c-code__property">class</span>=<span class="c-code__string">"card__body"</span>&gt;
+    &lt;<span class="c-code__tag">p</span> <span class="c-code__property">class</span>=<span class="c-code__string">"card__text"</span>&gt;Contenido&lt;/<span class="c-code__tag">p</span>&gt;
+  &lt;/<span class="c-code__tag">div</span>&gt;
+&lt;/<span class="c-code__tag">article</span>&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="separator">
+
+        <!-- Componentes interactivos — dropdown, notificación -->
+        <section id="interactivos" class="section pt2 pb2">
+            <header class="section__header">
+                <h2 class="section__title">Interactivos</h2>
+                <p class="section__subtitle">Componentes con comportamiento — CSS puro cuando es posible, JS vanilla cuando es necesario.</p>
+            </header>
+
+            <div class="container-master">
+                <div class="grid-flex">
+
+                    <!-- Dropdown -->
+                    <div>
+                        <h3>Dropdown CSS</h3>
+                        <p style="margin-bottom: var(--space-4);">Menú desplegable activado por <code>:focus-within</code> — cero JavaScript.</p>
+                        <div style="min-height: var(--space-20);">
+                            <div class="dropdown">
+                                <button class="dropdown__trigger" type="button">
+                                    Explorar secciones
+                                    <svg class="dropdown__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="dropdown__content">
+                                    <ul class="dropdown__list" role="list">
+                                        <li class="dropdown__item">
+                                            <a class="dropdown__link" href="#fundamentos">Fundamentos</a>
+                                        </li>
+                                        <li class="dropdown__item">
+                                            <a class="dropdown__link" href="#tipografia">Tipografía</a>
+                                        </li>
+                                        <li class="dropdown__item">
+                                            <a class="dropdown__link" href="#colores">Colores</a>
+                                        </li>
+                                        <li class="dropdown__item">
+                                            <a class="dropdown__link" href="#componentes">Componentes</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notificación -->
+                    <div>
+                        <h3>Notificaciones</h3>
+                        <p style="margin-bottom: var(--space-4);">Bloque de aviso con jerarquía tipográfica del sistema.</p>
+                        <div class="notification">
+                            <h4>Fuente única de verdad</h4>
+                            <p>Cada proyecto copia <code>tokens.css</code> del design system e importa antes que cualquier
+                                otro CSS. Solo se sobreescriben las excepciones — todo lo demás se hereda.</p>
+                        </div>
+                    </div>
+
+                    <!-- Scroll to Top real -->
+                    <div>
+                        <h3>Scroll to Top</h3>
+                        <p style="margin-bottom: var(--space-4);">Componente flotante con animación <code>bounce-up</code> y transición <code>fade + translateY</code>.</p>
+                        <div style="position: relative; background: var(--color-gray-100); border-radius: var(--border-radius-base); padding: var(--space-8); min-height: var(--space-24);">
+                            <button class="c-scroll-top is-visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" aria-label="Volver al inicio">
+                                <div class="c-scroll-top__text">Top</div>
+                                <div class="c-scroll-top__line"></div>
+                                <div class="c-scroll-top__icon">↑</div>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <hr class="separator">
+
+        <!-- Sombras y radios — profundidad visual -->
+        <section class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+            <header class="section__header">
+                <h2 class="section__title">Profundidad</h2>
+                <p class="section__subtitle">Sombras progresivas y radios de borde — jerarquía visual sin color.</p>
+            </header>
+            <div class="container-master">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-6); padding: var(--space-4);">
+                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-xs); border-radius: var(--border-radius-sm); text-align: center;">
+                        <strong>XS</strong>
+                    </div>
+                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-sm); border-radius: var(--border-radius-base); text-align: center;">
+                        <strong>SM</strong>
+                    </div>
+                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-base); border-radius: var(--border-radius-base); text-align: center;">
+                        <strong>Base</strong>
+                    </div>
+                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-lg); border-radius: var(--border-radius-lg); text-align: center;">
+                        <strong>LG</strong>
+                    </div>
+                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-xl); border-radius: var(--border-radius-lg); text-align: center;">
+                        <strong>XL</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cita de cierre — respiro antes del footer -->
+        <section class="section pt2 pb2">
+            <div class="container-master" style="text-align: center;">
+                <p style="font-size: var(--text-medium); letter-spacing: var(--letter-spacing-display); text-transform: uppercase; font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
+                    Todo emana del núcleo, nada se duplica
+                </p>
+            </div>
+        </section>
 
     </main>
 

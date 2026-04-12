@@ -217,6 +217,8 @@
   /* BORDER & RADIUS */
   --border-width-thin: 1px;
   --border-width-base: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 4px;
   --border-radius-none: 0;
   --border-radius-sm: 0.125rem;
   --border-radius-base: 0.25rem;

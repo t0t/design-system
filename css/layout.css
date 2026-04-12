@@ -10,16 +10,10 @@
  */
 
 /* ==========================================================================
-   BASE RESET LAYOUT
+   NOTA: El universal reset (*, *::before, *::after) vive en typography.css
+   (layer base) — allí los selectores de elemento lo sobreescriben por
+   especificidad natural. Aquí en layer(layout) sobreescribiría a layer(base).
    ========================================================================== */
-
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 /* ==========================================================================
    MOBILE FIRST RESET - RESOLUCIONES MENORES A 480px

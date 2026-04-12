@@ -857,15 +857,15 @@
                         </div>
                     </div>
 
-                    <!-- Scroll to Top — showcase del componente circular -->
+                    <!-- Scroll to Top — botón circular cyan -->
                     <div>
-                        <h3>Scroll to Top</h3>
-                        <p style="margin-bottom: var(--space-4);">Botón circular fijo — aparece al hacer scroll. Cyan sobre negro al hover.</p>
+                        <h3>Back to Top</h3>
+                        <p style="margin-bottom: var(--space-4);">Botón circular fijo. Cyan → negro al hover. <code>.back-to-top--visible</code> lo muestra.</p>
                         <div style="position: relative; background: var(--color-gray-100); padding: var(--space-8); min-height: var(--space-24);">
-                            <button class="c-scroll-top is-visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" aria-label="Volver al inicio">
-                                <div class="c-scroll-top__text">Top</div>
-                                <div class="c-scroll-top__line"></div>
-                                <div class="c-scroll-top__icon">↑</div>
+                            <button class="back-to-top back-to-top--visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" onclick="scrollToTop()">
+                                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
+                                    <polyline points="9,18 15,12 9,6"></polyline>
+                                </svg>
                             </button>
                         </div>
                     </div>

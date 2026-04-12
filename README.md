@@ -49,6 +49,25 @@ js/
 <link rel="stylesheet" href="mi-proyecto.css">
 ```
 
+### En otro proyecto (fuente única de verdad)
+
+Copiar `css/tokens.css` al proyecto destino. Importarlo primero. Sobreescribir solo lo proyecto-específico:
+
+```html
+<link rel="stylesheet" href="css/tokens.css" />
+<style>
+  :root {
+    /* Solo excepciones — el resto viene del DS */
+    --font-family: var(--font-secondary);
+    --font-size-display: clamp(2.5rem, 7.5vw, 6.5rem);
+    --color-bg: #f0f0f0;
+  }
+</style>
+```
+
+Ejemplo real: `sergiofores.es` importa tokens.css y sobreescribe 6 variables.
+Guía completa: `docs/guia-decisiones.md` § "Proyecto nuevo".
+
 ## Tokens rápidos
 
 **Tipografía (3 tamaños base):** `--text-large`, `--text-medium`, `--text-small`

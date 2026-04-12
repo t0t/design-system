@@ -131,10 +131,46 @@ La escala es de elevación, no de énfasis. No usar `xl` para destacar algo — 
 
 ---
 
+## Proyecto nuevo — cómo consumir el design system
+
+**`tokens.css` es la fuente única de verdad.** Todo proyecto nuevo arranca copiando `tokens.css` a su carpeta `css/` e importándolo antes de cualquier otro CSS.
+
+```html
+<link rel="stylesheet" href="css/tokens.css" />
+<style>
+  :root {
+    /* Solo lo que ESTE proyecto necesita distinto */
+    --font-family: var(--font-secondary);        /* o --font-primary */
+    --font-size-display: clamp(...);              /* si el proyecto necesita otro tamaño */
+    --color-bg: #f0f0f0;                          /* si el fondo no es blanco */
+  }
+</style>
+```
+
+**Patrón:** importar todo → sobreescribir lo mínimo. El `:root` del proyecto declara **solo excepciones**, no redefine lo que ya existe.
+
+**Lo que viene gratis** al importar `tokens.css`:
+- Escala tipográfica (3 tamaños), familias, pesos, line-heights
+- Colores de marca (CMY), grises (50-900), acentos (+ text-safe)
+- Escala de espaciado áurea (--space-1..24), spacing fluido (--gap, --pad)
+- Offsets para respiración asimétrica (--offset-sm/md/lg/xl)
+- Shadows, transitions, border-radius, breakpoints, media tokens
+
+**Lo que cada proyecto sobreescribe** (típico):
+- `--font-family` — qué tipografía usa como principal
+- `--font-size-display/heading/body` — si necesita tamaños distintos del default
+- `--color-bg`, `--color-dim` — si el fondo o el muted son distintos del default
+- Variables proyecto-específicas que no existen en el DS (ej: `--ease`)
+
+**Ejemplo real:** sergiofores.es importa `tokens.css` y sobreescribe 6 variables (tamaños dramáticos de portfolio, fondo cálido, animación desactivada). Todo lo demás viene del DS.
+
+**Sincronización:** cuando `tokens.css` cambie en el DS, copiar la versión actualizada a cada proyecto que lo consume. No hay build system ni CDN — es sync manual, consciente, uno a uno.
+
+---
+
 ## Reglas duras
 
 - Si aparece un 4º tamaño de fuente: el problema es de jerarquía, no de tipografía. Resolver la jerarquía.
 - Si necesitas `!important`: la especificidad está mal resuelta. Corregir la especificidad.
 - Si hardcodeas un valor numérico: buscar el token. Si no existe, crearlo en `tokens.css`. No hardcodear.
-- Si usas `--gray-1..5`: migrar a `--color-gray-50..900`. Los grays viejos están deprecated.
-- Si usas `--space-60px`, `--space-220px`, `--space-250px`, `--space-1600px`: migrar a `--space-card-padding`, `--space-card-image`, `--space-grid-min`, `--space-container-max` respectivamente.
+- Si un proyecto redefine un token que ya existe en `tokens.css` con el mismo valor: eliminar la redefinición. Si el valor es distinto: documentar por qué en un comentario.

@@ -4,6 +4,11 @@
  * ============================================================
  *
  * FUENTE ÚNICA DE VERDAD para todas las variables del sistema.
+ * Consumido por: design-system, sergiofores.es, futuros proyectos.
+ *
+ * Cada proyecto copia este archivo a su css/ e importa antes
+ * de cualquier otro CSS. Sobreescribe en :root solo lo que
+ * necesita distinto. Todo lo demás viene de aquí.
  *
  * Regla dura: ningún otro archivo del sistema debe contener
  * números mágicos (hex, px fijos en valores, etc). Todo

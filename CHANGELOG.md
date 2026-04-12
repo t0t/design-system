@@ -34,12 +34,18 @@
 - `boilerplate/` eliminado (60 MB) — fork divergente con variables propias, nunca importaba tokens.css
 - ADR-0002 ejecutado anticipadamente (grep confirmó cero dependencias externas)
 
+### Consumo entre proyectos
+- `tokens.css` como fuente única de verdad consumida por sergiofores.es (y futuros proyectos)
+- Patrón documentado: copiar tokens.css → importar → sobreescribir solo excepciones
+- sergiofores.es migrado: importa tokens.css, sobreescribe 6 variables, hereda todo lo demás
+- `--letter-spacing-wide` → `--letter-spacing-display` en sergiofores (alineado con DS)
+
 ### Documentación
-- Showcase ampliado: 34 secciones (de 12 originales), incluye formularios, dropdowns, iconos, slider, breathing grid, code windows, grid positioning
-- `docs/guia-decisiones.md` — manual "cuándo usar qué" para todo el sistema
+- Showcase ampliado: 32 secciones, incluye formularios, dropdowns, iconos, slider, breathing grid, code windows, grid positioning
+- `docs/guia-decisiones.md` — manual "cuándo usar qué" + sección "Proyecto nuevo"
 - `@layer` implementado en design-system.css — especificidad controlada por capas
-- README.md actualizado con API real
-- NORMAS (.claude/rules/css.md) sincronizadas con implementación
+- README.md actualizado: API real + sección consumo entre proyectos
+- NORMAS (.claude/rules/css.md) sincronizadas: fuente única de verdad documentada
 - ADR-0002: muerte programada de legacy/ y boilerplate/
 
 ---

@@ -1,6 +1,5 @@
 # Dependencias
 node_modules/
-boilerplate/node_modules/
 
 # OS
 .DS_Store

@@ -1,5 +1,7 @@
 # Design System Audit — 2026-04-07
 
+> **Estado 2026-04-12:** Puntuación original 72/100. Las deficiencias identificadas fueron resueltas en v3.0.0 (showcase, @layer, limpieza tokens, muerte legacy/boilerplate). Este documento es registro histórico.
+
 Modo lectura. Ningún archivo del sistema fue modificado.
 
 ## Resumen

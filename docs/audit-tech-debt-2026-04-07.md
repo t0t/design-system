@@ -1,5 +1,7 @@
 # Tech Debt Audit — Design System — 2026-04-07
 
+> **Estado 2026-04-12:** Toda la deuda ejecutable fue resuelta en v3.0.0. legacy/, boilerplate/, .archive/ eliminados. --gray-1..5 y --space-*px eliminados. utilities.css limpio. Este documento es registro histórico del estado pre-consolidación.
+
 Modo lectura. Ningún archivo del sistema fue modificado. Priorización: `(Impact + Risk) × (6 − Effort)`, escala 1–5.
 
 ## Inventario de deuda

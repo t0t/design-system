@@ -133,7 +133,7 @@
                     cada elemento encaja en una geometría fractal que guía la lectura y potencia la intención de diseño.
                 </p>
                 <div class="hero-actions-master">
-                    <a href="boilerplate/index.html" class="btn btn--cta-hero">Ver Boilerplate</a>
+                    <a href="showcase.html" class="btn btn--cta-hero">Ver Showcase</a>
                 </div>
             </div>
         </section>
@@ -170,10 +170,10 @@
             <div class="card">
                 <div class="card__body m0">
                     <h3 class="card__title mb1">Paleta Sagrada</h3>
-                    <p class="card__text mb1">Solo 5 colores puros + 5 grises exactos. NUNCA inventar colores
-                        fuera de esta paleta inmutable.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> La paleta es la biblia visual. Si no
-                        está aquí, no existe.</p>
+                    <p class="card__text mb1">5 colores de marca (CMY + B/W), 10 grises (50-900), 5 acentos
+                        funcionales. Todo definido en tokens.css.</p>
+                    <p class="card__text mb0"><strong>Principio:</strong> Si el color no está en tokens,
+                        no existe.</p>
                 </div>
             </div>
 
@@ -209,9 +209,9 @@
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Baseline Grid 24px</h3>
-                    <p class="card__text mb1">Ritmo vertical sagrado line-height 1.5. Todo alineado a múltiplos
-                        del baseline para respiración perfecta.</p>
+                    <h3 class="card__title mb1">Escala Áurea de Espaciado</h3>
+                    <p class="card__text mb1">24 tokens de --space-1 a --space-24, progresión con base φ (1.618).
+                        Ritmo vertical y horizontal coherente sin valores arbitrarios.</p>
                     <p class="card__text mb0"><strong>Principio:</strong> El ritmo vertical es la columna
                         vertebral del diseño.</p>
                 </div>
@@ -241,8 +241,8 @@
             <div class="card">
                 <div class="card__body">
                     <h3 class="card__title">Monocromático Elegante</h3>
-                    <p class="card__text">95% grises + 5% color-1. Sofisticación through constraint. Único
-                        acento naranja 01234 permitido.</p>
+                    <p class="card__text">95% grises + 5% acento funcional. Sofisticación a través de la restricción.
+                        5 acentos UI (primary, secondary, warning, error, info).</p>
                     <p class="card__text"><strong>Principio:</strong> La verdadera elegancia reside en la
                         restricción inteligente.</p>
                 </div>
@@ -683,214 +683,7 @@
 
             </section>
 
-        <!-- Showcase TODAS las Variables - Testing Completo -->
-        <section id="variables-showcase" class="section" style="display: none;">
-            <div class="container-master">
-                <header class="section__header">
-                    <h2 class="section__title">🧪 Showcase Completo de Variables</h2>
-                    <p class="section__subtitle">Representación visual de TODAS las variables CSS del sistema. Esto nos
-                        permite identificar cuáles son realmente útiles y eliminar las innecesarias.</p>
-                </header>
-                <div class="section__content">
-
-
-                    <!-- Espaciado Sistema 8px Completo -->
-                    <h3>Espaciado Sistema 8px + Específicos</h3>
-                    <div class="spacing-complete-showcase">
-                        <div class="spacing-demo space-1-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-1 (4px)</span>
-                        </div>
-                        <div class="spacing-demo space-2-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-2 (8px)</span>
-                        </div>
-                        <div class="spacing-demo space-3-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-3 (12px)</span>
-                        </div>
-                        <div class="spacing-demo space-4-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-4 (16px)</span>
-                        </div>
-                        <div class="spacing-demo space-5-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-5 (20px)</span>
-                        </div>
-                        <div class="spacing-demo space-6-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-6 (24px)</span>
-                        </div>
-                        <div class="spacing-demo space-8-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-8 (32px)</span>
-                        </div>
-                        <div class="spacing-demo space-10-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-10 (40px)</span>
-                        </div>
-                        <div class="spacing-demo space-12-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-12 (48px)</span>
-                        </div>
-                        <div class="spacing-demo space-16-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-16 (64px)</span>
-                        </div>
-                        <div class="spacing-demo space-20-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-20 (80px)</span>
-                        </div>
-                        <div class="spacing-demo space-24-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-24 (96px)</span>
-                        </div>
-                        <div class="spacing-demo space-2xl-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-2xl (space-16)</span>
-                        </div>
-
-                        <h4>Tokens Semánticos Dimensionales</h4>
-                        <div class="spacing-demo space-60px-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-card-padding (3.618rem) - Padding/height grande en cards</span>
-                        </div>
-                        <div class="spacing-demo space-220px-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-card-image (13.708rem) - Height de imagenes en cards</span>
-                        </div>
-                        <div class="spacing-demo space-250px-demo">
-                            <div class="spacing-visual"></div>
-                            <span>--space-grid-min (15.326rem) - Minmax en grids responsive</span>
-                        </div>
-
-                    </div>
-
-                    <!-- HR Separator Invisible - UTILIDAD CONSONANTE -->
-                    <h3>Separador Vertical Consonante</h3>
-                    <p>Utilidad <code>&lt;hr&gt;</code> invisible para separar contenido verticalmente usando variables
-                        de gap consonantes:</p>
-
-                    <div class="card" style="padding: var(--space-6);">
-                        <div class="card__body">
-                            <h4>Contenido Superior</h4>
-                            <p>Este es el primer bloque de contenido.</p>
-
-                            <hr class="separator--compact">
-                            <h5>Separación Compacta</h5>
-                            <p><code>&lt;hr class="separator--compact"&gt;</code> - Usa var(--space-3) = 0.618rem</p>
-
-                            <hr class="separator">
-                            <h5>Separación Estándar</h5>
-                            <p><code>&lt;hr class="separator"&gt;</code> - Usa var(--space-6) = 1.618rem (φ)</p>
-
-                            <hr class="separator--wide">
-                            <h5>Separación Amplia</h5>
-                            <p><code>&lt;hr class="separator--wide"&gt;</code> - Usa var(--space-2xl) = 4.236rem (φ³)
-                            </p>
-                        </div>
-                    </div>
-
-
-                    <hr class="separator">
-                    <!-- Border Radius -->
-                    <h3>Border Radius</h3>
-                    <div class="border-radius-showcase">
-                        <div class="border-radius-demo border-radius-none-demo">None</div>
-                        <div class="border-radius-demo border-radius-sm-demo">Small</div>
-                        <div class="border-radius-demo border-radius-base-demo">Base</div>
-                        <div class="border-radius-demo border-radius-lg-demo">Large</div>
-                        <div class="border-radius-demo border-radius-full-demo">Full</div>
-                    </div>
-
-                    <!-- Sombras -->
-                    <section id="sombras" class="section--spacing-md">
-                        <header class="section__header">
-                            <h2 class="section__title">Sombras</h2>
-                            <p class="section__subtitle">Sistema de sombras con profundidad progresiva para jerarquía
-                                visual.</p>
-                        </header>
-                        <div class="section__content">
-                            <div class="shadows-showcase">
-                                <div class="shadow-demo shadow-none-demo">Shadow None</div>
-                                <div class="shadow-demo shadow-xs-demo">Shadow XS</div>
-                                <div class="shadow-demo shadow-sm-demo">Shadow SM</div>
-                                <div class="shadow-demo shadow-base-demo">Shadow Base</div>
-                                <div class="shadow-demo shadow-lg-demo">Shadow LG</div>
-                                <div class="shadow-demo shadow-xl-demo">Shadow XL</div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Transiciones -->
-                    <h3>Transiciones y Animaciones (Hover para probar)</h3>
-                    <div class="transitions-showcase grid--responsive-phi">
-                        <div class="transition-demo duration-fast-demo">Duration Fast</div>
-                        <div class="transition-demo duration-base-demo">Duration Base</div>
-                        <div class="transition-demo duration-slow-demo">Duration Slow</div>
-                        <div class="transition-demo ease-linear-demo">Ease Linear</div>
-                        <div class="transition-demo ease-out-demo">Ease Out</div>
-                        <div class="transition-demo ease-custom-demo">Ease Custom</div>
-                    </div>
-
-                    <!-- Grid System -->
-                    <h3>📐 Grid System Variables</h3>
-                    <div class="grid-system-showcase">
-                        <div class="grid-columns-demo grid-mobile-demo">
-                            <div class="grid-item-demo">Mobile Grid</div>
-                            <div class="grid-item-demo">Columns</div>
-                        </div>
-                        <div class="grid-columns-demo grid-tablet-demo">
-                            <div class="grid-item-demo">Tablet</div>
-                            <div class="grid-item-demo">Grid</div>
-                            <div class="grid-item-demo">Columns</div>
-                        </div>
-                        <div class="grid-columns-demo grid-desktop-demo">
-                            <div class="grid-item-demo">Desktop</div>
-                            <div class="grid-item-demo">Grid</div>
-                            <div class="grid-item-demo">System</div>
-                        </div>
-                        <div class="grid-columns-demo grid-ultra-demo">
-                            <div class="grid-item-demo">Ultra</div>
-                            <div class="grid-item-demo">Wide</div>
-                            <div class="grid-item-demo">Grid</div>
-                        </div>
-                    </div>
-
-                    <!-- Container -->
-                    <h3>📦 Container Variables</h3>
-                    <div class="container-showcase">
-                        <div class="container-max-width-demo">
-                            Container Max Width Demo con Container Padding
-                        </div>
-                    </div>
-
-                    <!-- Navegación -->
-                    <h3>🧭 Variables de Navegación</h3>
-                    <div class="nav-showcase">
-                        Navigation Height Offset + Navigation Padding Horizontal
-                    </div>
-
-                    <div class="card card--warning">
-                        <div class="card__header">
-                            <h4>📐 SISTEMA PROPORCIONAL ÁUREO</h4>
-                        </div>
-                        <div class="card__body">
-                            <p>Sistema matemáticamente coherente implementado:</p>
-                            <ul>
-                                <li><strong>✅ Base φ = 1.618</strong>: Todos los valores siguen el ratio áureo</li>
-                                <li><strong>✅ Header height = Grid gap</strong>: Ambos usan --space-2xl (4.236rem)</li>
-                                <li><strong>✅ Tipografía proporcional</strong>: 1rem → 1.618rem → 2.618rem</li>
-                                <li><strong>✅ Espaciado Fibonacci</strong>: Progresión usando potencias de φ</li>
-                                <li><strong>✅ Variables cohesionadas</strong>: Todo relacionado matemáticamente</li>
-                            </ul>
-                            <p><strong>Ejemplo:</strong> El header tiene exactamente la misma altura que el gap entre
-                                elementos del grid, creando armonía visual perfecta.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- Variables showcase eliminado en v3.0.0 — reemplazado por showcase.html -->
 
     </main>
 
@@ -931,39 +724,19 @@
                 
                 <div class="footer__links">
                     <div class="footer__links-group">
-                        <h4 class="footer__links-title">Sistema 01234</h4>
+                        <h4 class="footer__links-title">Design System</h4>
                         <ul class="footer__links-list">
-                            <li><a href="#" class="footer__link">Filosofía 01234</a></li>
-                            <li><a href="#" class="footer__link">Design System</a></li>
-                            <li><a href="#" class="footer__link">Consonancia</a></li>
-                            <li><a href="#" class="footer__link">Paleta Sagrada</a></li>
-                        </ul>
-                    </div>
-                    
-                    <div class="footer__links-group">
-                        <h4 class="footer__links-title">Proyectos</h4>
-                        <ul class="footer__links-list">
-                            <li><a href="#" class="footer__link">Portfolio</a></li>
-                            <li><a href="#" class="footer__link">Fotografía</a></li>
-                            <li><a href="#" class="footer__link">Desarrollo Web</a></li>
-                            <li><a href="#" class="footer__link">IA & Automatización</a></li>
-                        </ul>
-                    </div>
-                    
-                    <div class="footer__links-group">
-                        <h4 class="footer__links-title">Contacto</h4>
-                        <ul class="footer__links-list">
-                            <li><a href="#" class="footer__link">Email</a></li>
-                            <li><a href="#" class="footer__link">Consultoría</a></li>
-                            <li><a href="#" class="footer__link">Colaboraciones</a></li>
-                            <li><a href="#" class="footer__link">Soporte</a></li>
+                            <li><a href="showcase.html" class="footer__link">Showcase</a></li>
+                            <li><a href="docs/guia-decisiones.md" class="footer__link">Guía de decisiones</a></li>
+                            <li><a href="README.md" class="footer__link">README</a></li>
+                            <li><a href="CHANGELOG.md" class="footer__link">Changelog</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             
             <div class="footer__bottom">
-                <p>© 2025 <a href="https://sergiofores.es" class="footer__link">Sergio Forés</a> • Sistema 01234</p>
+                <p>© 2026 <a href="https://sergiofores.es" class="footer__link">Sergio Forés</a> • Sistema 01234</p>
             </div>
         </div>
     </footer>

@@ -10,8 +10,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/x-icon" href="assets/favicon.svg">
 
-    <!-- Sistema de Diseño Atómico - Arquitectura Modular -->
-    <link rel="stylesheet" href="css/design-system.css?v=14">
+    <!-- Sistema de Diseño — Arquitectura Modular con @layer -->
+    <link rel="stylesheet" href="css/design-system.css?v=15">
 
     <!-- JavaScript - Navegación inteligente CLAUDE.md compliant -->
     <script src="js/claude-navigation.js" defer></script>
@@ -133,10 +133,9 @@
         <section class="hero-master hero-master--fullscreen hero-master--image"
             style="background-image: url('assets/images/geometric-1.jpg');">
             <div class="hero-container-master">
-                <h2 class="hero-title-master hero-title-master--inverse">Cosmovisión aplicada al diseño</h2>
+                <h2 class="hero-title-master hero-title-master--inverse">Tokens, capas, componentes</h2>
                 <p class="hero-subtitle-master hero-subtitle-master--inverse">
-                    La cosmovisión 01234 fusiona lógica, arte y tecnología para tejer experiencias digitales coherentes;
-                    cada elemento encaja en una geometría fractal que guía la lectura y potencia la intención de diseño.
+                    Tres tamaños, una escala áurea, cinco colores de marca. Lo que sobra se elimina; lo que queda funciona a cualquier escala.
                 </p>
                 <div class="hero-actions-master">
                     <a href="showcase.html" class="btn btn--cta-hero">Ver Showcase</a>
@@ -148,78 +147,63 @@
         <div class="grid-flex m0 p3">
             <!-- Elemento Header - Ocupa 2 columnas por defecto -->
             <div class="card grid-flex__header">
-                <h1 class="mb1">sistema de diseño atómico</h1>
-                <p class="card__text mb1">Filosofía de diseño que prioriza la consonancia sistémica, las
-                    proporciones áureas y la estructura nuclear.</p>
+                <h1 class="mb1">sistema de diseño</h1>
+                <p class="card__text mb1">Tokens, tipografía, layout, componentes. Una fuente de verdad para todos los proyectos web.</p>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Consonancia Sistémica</h3>
-                    <p class="card__text mb1">Armonía matemática perfecta entre tipografía, espaciado y layout.
-                        Cada elemento resuena con el conjunto total.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> Como una sinfonía, todos los elementos
-                        deben vibrar en la misma frecuencia.</p>
+                    <h3 class="card__title mb1">Tres tamaños tipográficos</h3>
+                    <p class="card__text mb1">Large, medium, small. H1 usa large; H2-H3, nav y blockquote usan medium; todo lo demás usa small. Clamp fluido entre móvil y desktop.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Si aparece un cuarto tamaño, el problema es de jerarquía.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Estructura Nuclear</h3>
-                    <p class="card__text mb1">Centro atómico inmutable desde el cual se propaga todo. Una sola
-                        fuente de verdad para cada concepto.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> Todo emana del núcleo, nada se
-                        duplica.</p>
+                    <h3 class="card__title mb1">tokens.css como núcleo</h3>
+                    <p class="card__text mb1">Todas las variables viven en un solo archivo. Cada proyecto lo copia y sobreescribe solo lo que necesita distinto.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Si un valor no viene de un token, sobra.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Paleta Sagrada</h3>
-                    <p class="card__text mb1">5 colores de marca (CMY + B/W), 10 grises (50-900), 5 acentos
-                        funcionales. Todo definido en tokens.css.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> Si el color no está en tokens,
-                        no existe.</p>
+                    <h3 class="card__title mb1">Paleta CMY + grises</h3>
+                    <p class="card__text mb1">5 colores de marca (cyan, magenta, yellow, negro, blanco), escala de grises 50-900, 5 acentos funcionales con variantes AA-safe para texto.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Si el color no está en tokens, no existe.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Espaciado Matemáticamente Perfecto</h3>
-                    <p class="card__text mb1">Fibonacci y proporciones áureas en tipografía y espaciado. Sistema
-                        Utopia como núcleo fluido.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> Cada píxel debe estar justificado
-                        matemáticamente.</p>
+                    <h3 class="card__title mb1">Escala de espaciado áurea</h3>
+                    <p class="card__text mb1">12 tokens de --space-1 a --space-24 con progresión basada en φ (1.618). Más 4 tokens semánticos para dimensiones de componentes.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Nunca hardcodear padding ni margin — usar tokens.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Fibonacci Tipográfico</h3>
-                    <p class="card__text mb1">Escalas Utopia con progresiones naturales. Clamp() fluido
-                        garantiza proporciones áureas perfectas.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> La naturaleza ya resolvió las
-                        proporciones. Solo hay que aplicarlas.</p>
+                    <h3 class="card__title mb1">Cascade layers</h3>
+                    <p class="card__text mb1">@layer tokens, base, layout, components, utilities. La especificidad la controla la capa, no el selector. Sin guerras de especificidad.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Utilities siempre gana. Tokens siempre pierde.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Respiración Horizontal</h3>
-                    <p class="card__text mb1">Grids JAMÁS pegados a bordes. Margin universal en regla base, no
-                        media queries específicos.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> El contenido necesita aire para
-                        existir dignamente.</p>
+                    <h3 class="card__title mb1">BEM estricto</h3>
+                    <p class="card__text mb1">Bloques, elementos, modificadores. Prefijos .c- para componentes, .o- para objetos layout, .u- para utilidades. Código nuevo siempre con prefijo.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Una clase por elemento. Sin encadenamiento innecesario.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Escala Áurea de Espaciado</h3>
-                    <p class="card__text mb1">24 tokens de --space-1 a --space-24, progresión con base φ (1.618).
-                        Ritmo vertical y horizontal coherente sin valores arbitrarios.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> El ritmo vertical es la columna
-                        vertebral del diseño.</p>
+                    <h3 class="card__title mb1">Mobile-first responsive</h3>
+                    <p class="card__text mb1">Base = móvil. Media queries con width >= para cada breakpoint. Breakpoints por contenido, no por dispositivo. Grid + flexbox donde toca.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> Grid para layout de página, flexbox para alineación interna.</p>
                 </div>
             </div>
 
@@ -246,11 +230,9 @@
 
             <div class="card">
                 <div class="card__body">
-                    <h3 class="card__title">Monocromático Elegante</h3>
-                    <p class="card__text">95% grises + 5% acento funcional. Sofisticación a través de la restricción.
-                        5 acentos UI (primary, secondary, warning, error, info).</p>
-                    <p class="card__text"><strong>Principio:</strong> La verdadera elegancia reside en la
-                        restricción inteligente.</p>
+                    <h3 class="card__title">Sin valores hardcodeados</h3>
+                    <p class="card__text">Nada de hex sueltos, px fijos ni font-weights crudos. Si existe un token, se usa el token. Si no existe, se crea o se cuestiona la necesidad.</p>
+                    <p class="card__text"><strong>Regla:</strong> Los números mágicos son deuda técnica.</p>
                 </div>
             </div>
 
@@ -275,7 +257,7 @@
             <div class="container-master">
                 <header class="section__header">
                     <h2 class="section__title">Elementos HTML Básicos</h2>
-                    <p class="section__subtitle">Estilos para elementos HTML comunes.</p>
+                    <p class="section__subtitle">Selectores de elemento con tipografía del sistema. Sin clases — el HTML semántico hereda los tokens.</p>
                 </header>
                 <div class="grid-flex">
                     
@@ -390,8 +372,7 @@
         <section id="colores" class="section pt2">
             <header class="section__header">
                 <h2 class="section__title">Paleta de Colores</h2>
-                <p class="section__subtitle">Paleta de colores definida en el sistema de diseño. Colores puros y
-                    escala monocromática para máxima coherencia visual.</p>
+                <p class="section__subtitle">CMY puros para marca y decoración, grises para UI, acentos funcionales con variantes AA-safe para texto legible.</p>
             </header>
 
             <!-- GRID-FLEX: Layout principal para grupos de colores -->
@@ -475,7 +456,7 @@
 
             <header class="section__header">
                 <h2 class="section__title">Sistema de Grid</h2>
-                <p class="section__subtitle">Grid CSS responsive con proporción áurea φ = 1.618rem para consonancia matemática perfecta.</p>
+                <p class="section__subtitle">Grid CSS responsive con gap áureo. Padding = gap en todo el sistema.</p>
             </header>
 
             <!-- GRID-FLEX: Layout principal para tipos de grid -->
@@ -569,7 +550,7 @@
         <section id="features" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
             <header class="section__header">
                 <h2 class="section__title">Feature Cards</h2>
-                <p class="section__subtitle">Secciones de características y ventajas.</p>
+                <p class="section__subtitle">Cards con imagen, overlay, layout de dos columnas y variantes circulares.</p>
             </header>
             
                 
@@ -583,8 +564,8 @@
                                     <path d="m21,4-10,10a2,2,0,0,1-3,0l-2-2" />
                                 </svg>
                             </div>
-                            <h4 class="features__item-title">Característica 1</h4>
-                            <p class="features__item-description">Descripción de la característica uno.</p>
+                            <h4 class="features__item-title">Tokens CSS</h4>
+                            <p class="features__item-description">Variables centralizadas en tokens.css. Colores, espaciado y tipografía en un solo archivo.</p>
                         </div>
                         <div class="features__item">
                             <div class="features__icon">
@@ -594,8 +575,8 @@
                                         points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2" />
                                 </svg>
                             </div>
-                            <h4 class="features__item-title">Característica 2</h4>
-                            <p class="features__item-description">Descripción de la característica dos.</p>
+                            <h4 class="features__item-title">Cascade Layers</h4>
+                            <p class="features__item-description">Cinco capas @layer controlan la especificidad sin conflictos entre módulos.</p>
                         </div>
                         <div class="features__item">
                             <div class="features__icon">
@@ -605,8 +586,8 @@
                                         d="M20.84,4.61a5.5,5.5,0,0,0-7.78,0L12,5.67,10.94,4.61a5.5,5.5,0,0,0-7.78,7.78l1.06,1.06L12,21.23l7.78-7.78,1.06-1.06A5.5,5.5,0,0,0,20.84,4.61Z" />
                                 </svg>
                             </div>
-                            <h4 class="features__item-title">Característica 3</h4>
-                            <p class="features__item-description">Descripción de la característica tres.</p>
+                            <h4 class="features__item-title">BEM + Semántica</h4>
+                            <p class="features__item-description">Clases con prefijo .c-, .o-, .u- y HTML semántico sin divs innecesarios.</p>
                         </div>
                     </div>
 
@@ -623,25 +604,24 @@
                                 </svg>
                             </div>
                             <div class="features__card-content">
-                                <span class="features__card-category">Categoría</span>
-                                <h4 class="features__card-title">Título de Tarjeta</h4>
-                                <p class="features__card-description">Breve descripción del contenido de la tarjeta.</p>
+                                <span class="features__card-category">Componente</span>
+                                <h4 class="features__card-title">Card con overlay</h4>
+                                <p class="features__card-description">Imagen de fondo con capa semitransparente e icono centrado al hover.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--centered">
                             <img src="assets/images/ia-optimus-humanoid.jpg"
                                 alt="AI Design Process" class="features__card-image">
                             <div class="features__card-content">
-                                <h4 class="features__card-title">Simple Tarjeta</h4>
-                                <p class="features__card-description">Contenido relevante para la segunda tarjeta.</p>
+                                <h4 class="features__card-title">Card centrada</h4>
+                                <p class="features__card-description">Variante sin overlay: imagen arriba, contenido centrado debajo.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--bg-only" style="background-image: url('assets/images/img-015.jpeg');">
                             <div class="features__card-content features__card-content--overlay">
-                                <span class="features__card-category">Sistema</span>
-                                <h4 class="features__card-title">Design System</h4>
-                                <p class="features__card-description">Sistema de diseño atómico con consonancia
-                                    matemática perfecta.</p>
+                                <span class="features__card-category">Variante</span>
+                                <h4 class="features__card-title">Solo imagen</h4>
+                                <p class="features__card-description">Card con background-image y texto sobre capa oscura. Sin elemento img.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--color-bg">
@@ -671,16 +651,16 @@
                             <div class="features__card-content">
                                 <span class="features__card-category">Layout</span>
                                 <h4 class="features__card-title">Two Columns</h4>
-                                <p class="features__card-description">Layout de dos columnas con imagen a la izquierda y contenido a la derecha. Se adapta responsivamente apilándose en móvil para mantener la legibilidad perfecta.</p>
-                                <p class="features__card-description">El grid CSS permite un control preciso del layout manteniendo las proporciones áureas del sistema de diseño.</p>
+                                <p class="features__card-description">Layout de dos columnas: imagen a la izquierda, contenido a la derecha. Se apila en móvil.</p>
+                                <p class="features__card-description">Grid CSS con control de proporciones por breakpoint.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--two-cols-reverse">
                             <div class="features__card-content">
                                 <span class="features__card-category">Layout</span>
                                 <h4 class="features__card-title">Two Columns Reverse</h4>
-                                <p class="features__card-description">Variación inversa con contenido a la izquierda e imagen a la derecha. Perfecta para crear ritmo visual alternado en layouts complejos.</p>
-                                <p class="features__card-description">Esta alternancia crea una lectura en zigzag que mejora la experiencia del usuario y añade dinamismo visual al conjunto.</p>
+                                <p class="features__card-description">Orden invertido: contenido a la izquierda, imagen a la derecha. Crea ritmo visual alternado.</p>
+                                <p class="features__card-description">Misma estructura grid que Two Columns, con order invertido en desktop.</p>
                             </div>
                             <img src="assets/images/img-015.jpeg"
                                 alt="Minimalist AI Design" class="features__card-image">
@@ -802,14 +782,21 @@
                         </div>
                     </div>
 
-                    <!-- Notificación -->
+                    <!-- Notificaciones -->
                     <div>
                         <h3>Notificaciones</h3>
-                        <p style="margin-bottom: var(--space-4);">Bloque de aviso con jerarquía tipográfica del sistema.</p>
+                        <p style="margin-bottom: var(--space-4);">Bloques de aviso con variantes semánticas — info, warning, error, success.</p>
                         <div class="notification">
                             <h4>Fuente única de verdad</h4>
-                            <p>Cada proyecto copia <code>tokens.css</code> del design system e importa antes que cualquier
-                                otro CSS. Solo se sobreescriben las excepciones — todo lo demás se hereda.</p>
+                            <p>Cada proyecto copia <code>tokens.css</code> e importa antes que cualquier otro CSS. Solo se sobreescriben las excepciones.</p>
+                        </div>
+                        <div class="notification notification--warning">
+                            <h4>Contraste CMY</h4>
+                            <p>Los colores de marca (cyan, magenta, yellow) fallan WCAG AA sobre fondo claro. Usar solo como decoración o sobre fondo oscuro.</p>
+                        </div>
+                        <div class="notification notification--error">
+                            <h4>Sin !important</h4>
+                            <p>La especificidad se resuelve con @layer. Si necesitas !important, el problema está en la arquitectura.</p>
                         </div>
                     </div>
 
@@ -876,7 +863,7 @@
                 <div class="footer__brand">
                     <h3 class="footer__brand-title">Design System</h3>
                     <p class="footer__brand-description">
-                        Sistema atómico con consonancia matemática perfecta. Codiseñado con IA para crear experiencias digitales coherentes basadas en proporciones áureas y filosofía 01234.
+                        Tokens, tipografía, layout y componentes. Escala áurea de espaciado, tres tamaños tipográficos, cascade layers. Codiseñado con IA.
                     </p>
                     <div class="footer__social">
                         <a href="https://github.com/t0t" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener">
@@ -910,9 +897,9 @@
                         <h4 class="footer__links-title">Design System</h4>
                         <ul class="footer__links-list">
                             <li><a href="showcase.html" class="footer__link">Showcase</a></li>
-                            <li><a href="docs/guia-decisiones.md" class="footer__link">Guía de decisiones</a></li>
-                            <li><a href="README.md" class="footer__link">README</a></li>
-                            <li><a href="CHANGELOG.md" class="footer__link">Changelog</a></li>
+                            <li><a href="#tipografia" class="footer__link">Tipografía</a></li>
+                            <li><a href="#colores" class="footer__link">Colores</a></li>
+                            <li><a href="#codigo" class="footer__link">Código</a></li>
                         </ul>
                     </div>
                 </div>

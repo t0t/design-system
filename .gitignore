@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+boilerplate/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build / output temporal
+dist/
+build/
+.cache/
+
+# Backups locales (los del workspace, no commitear)
+*.backup-*

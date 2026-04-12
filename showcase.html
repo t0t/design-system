@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showcase — Design System Sergio Forés</title>
+
+  <!--
+    SHOWCASE / KITCHEN SINK
+    =======================
+    Página canónica que muestra todos los tokens y componentes del sistema.
+
+    PROPÓSITO:
+    1. Canario visual — si algo se rompe al modificar el sistema, se ve aquí primero.
+    2. Referencia viva — lo que el README dice en palabras, aquí se ve.
+    3. Base para Lighthouse — medir rendimiento/accesibilidad contra una página real.
+
+    USO:
+      python3 -m http.server 8000
+      → abrir http://localhost:8000/showcase.html
+
+    Este archivo NO forma parte del sistema distribuible.
+    Es una herramienta de desarrollo. No tocar los componentes desde aquí —
+    solo visualizarlos en estados reales.
+  -->
+
+  <link rel="stylesheet" href="css/design-system.css">
+
+  <style>
+    /*
+      Estilos LOCALES del showcase, no del sistema.
+      Solo layout de la propia página — nunca valores que deberían venir de tokens.
+    */
+    body {
+      margin: 0;
+      padding: var(--space-6);
+      background: var(--color-surface-secondary);
+      color: var(--color-text-primary);
+      font-family: var(--font-primary);
+    }
+    .showcase {
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+    .showcase__section {
+      background: var(--color-surface-primary);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .showcase__title {
+      font-size: var(--text-large);
+      margin: 0 0 var(--space-2);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+    .showcase__subtitle {
+      font-size: var(--text-small);
+      color: var(--color-text-muted);
+      margin: 0 0 var(--space-6);
+      font-family: var(--font-mono);
+    }
+    .showcase__h2 {
+      font-size: var(--text-medium);
+      margin: var(--space-6) 0 var(--space-4);
+      border-bottom: 1px solid var(--color-gray-200);
+      padding-bottom: var(--space-2);
+    }
+    .showcase__note {
+      font-size: var(--text-small);
+      color: var(--color-text-muted);
+      margin: var(--space-2) 0;
+      font-style: italic;
+    }
+
+    /* Paleta de swatches */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      gap: var(--space-4);
+    }
+    .swatch {
+      border-radius: var(--border-radius-base);
+      overflow: hidden;
+      border: 1px solid var(--color-gray-200);
+      font-size: var(--text-small);
+    }
+    .swatch__color {
+      height: 5rem;
+    }
+    .swatch__label {
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-mono);
+      background: var(--color-surface-primary);
+    }
+    .swatch__name {
+      display: block;
+      font-weight: var(--font-weight-semibold);
+      word-break: break-all;
+    }
+    .swatch__value {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Visualización de la escala de espaciado */
+    .spacing-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-small);
+    }
+    .spacing-bar {
+      background: var(--accent-primary);
+      height: 1rem;
+      border-radius: var(--border-radius-sm);
+    }
+    .spacing-label {
+      min-width: 14rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* Grid de botones */
+    .component-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+
+    /* Ejemplo sobre fondo oscuro — para colores de marca */
+    .dark-context {
+      background: var(--color-gray-900);
+      color: var(--color-white);
+      padding: var(--space-6);
+      border-radius: var(--border-radius-base);
+      margin-top: var(--space-4);
+    }
+    .dark-context .showcase__h2 {
+      color: var(--color-white);
+      border-bottom-color: var(--color-gray-700);
+    }
+
+    /* Aviso de contraste — señalizar los tokens peligrosos */
+    .warning-badge {
+      display: inline-block;
+      background: #fff3cd;
+      color: #664d03;
+      border: 1px solid #ffe69c;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--border-radius-base);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      margin-left: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="showcase">
+
+    <!-- ============================================= -->
+    <!-- CABECERA — identidad del showcase              -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h1 class="showcase__title">Design System — Showcase</h1>
+      <p class="showcase__subtitle">Sergio Forés · actualizado 2026-04-12</p>
+      <p>
+        Esta página muestra todos los tokens y componentes del sistema en un solo lugar.
+        Sirve como <strong>referencia visual</strong> y como <strong>canario de regresiones</strong>:
+        si algo del sistema cambia y rompe algo, aquí se verá antes que en ningún otro sitio.
+      </p>
+      <p class="showcase__note">
+        No editar componentes desde este archivo. Solo sirve para visualizarlos.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FAMILIAS TIPOGRÁFICAS                           -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Familias tipográficas</h2>
+      <p class="showcase__subtitle">Dos familias en el sistema</p>
+
+      <div style="font-family: var(--font-primary); font-size: var(--text-medium); margin-bottom: var(--space-4);">
+        <code>--font-primary</code> — Futura / Avenir Next
+        <div style="margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-text-secondary);">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+        </div>
+      </div>
+      <div style="font-family: var(--font-secondary); font-size: var(--text-medium); margin-bottom: var(--space-4);">
+        <code>--font-secondary</code> — Montserrat
+        <div style="margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-text-secondary);">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+        </div>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: var(--text-small);">
+        <code>--font-mono</code> — JetBrains Mono / SF Mono
+        <div style="margin-top: var(--space-2); color: var(--color-text-secondary);">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Cada proyecto elige cuál usa como fuente principal. sergiofores usa Montserrat; design-system y showcase usan Futura.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- TIPOGRAFÍA — los 3 tamaños únicos              -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Tipografía — 3 tamaños</h2>
+      <p class="showcase__subtitle">Regla dura del sistema: solo 3 tamaños, sin excepciones</p>
+
+      <div style="font-size: var(--text-large);">
+        <code>--text-large</code> — Titulares principales (H1)
+      </div>
+      <div style="font-size: var(--text-medium); margin-top: var(--space-4);">
+        <code>--text-medium</code> — Subtítulos, navegación, blockquotes (H2-H3)
+      </div>
+      <div style="font-size: var(--text-small); margin-top: var(--space-4);">
+        <code>--text-small</code> — Texto corrido, UI, metadatos, todo lo demás
+      </div>
+
+      <h3 class="showcase__h2">Aliases semánticos</h3>
+      <p class="showcase__note">Apuntan a los 3 tamaños canónicos. Usar indistintamente.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-small);">
+        <div><code>--font-size-display</code> → var(--text-large)</div>
+        <div><code>--font-size-heading</code> → var(--text-medium)</div>
+        <div><code>--font-size-body</code> → var(--text-small)</div>
+      </div>
+
+      <h3 class="showcase__h2">Letter spacing display</h3>
+      <div style="font-size: var(--text-medium); letter-spacing: var(--letter-spacing-display); text-transform: uppercase; font-weight: var(--font-weight-bold);">
+        SERGIO FORÉS
+      </div>
+      <div style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted); margin-top: var(--space-2);">
+        <code>--letter-spacing-display: 0.35em</code> — para uppercase display
+      </div>
+
+      <p class="showcase__note">
+        Los tres tamaños usan <code>clamp()</code> con ratio ~1.618 (áureo) — escalan fluidamente entre móvil y desktop.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- PALETA — colores de marca                       -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Colores de marca</h2>
+      <p class="showcase__subtitle">CMY puro · firma cromática del sistema</p>
+      <p class="showcase__note">
+        <strong>Atención:</strong> estos colores <em>no son aptos para texto pequeño sobre fondo claro</em>.
+        Amarillo sobre blanco = ratio 1.07:1 (WCAG AA exige 4.5:1).
+        Uso recomendado: fondos, fills, gestos decorativos, texto solo sobre fondo oscuro.
+      </p>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--color-yellow);"></div>
+          <div class="swatch__label">
+            <span class="swatch__name">--color-yellow</span>
+            <span class="swatch__value">#FFFF00</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--color-cyan);"></div>
+          <div class="swatch__label">
+            <span class="swatch__name">--color-cyan</span>
+            <span class="swatch__value">#00FFFF</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--color-magenta);"></div>
+          <div class="swatch__label">
+            <span class="swatch__name">--color-magenta</span>
+            <span class="swatch__value">#FF00FF</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--color-black);"></div>
+          <div class="swatch__label">
+            <span class="swatch__name">--color-black</span>
+            <span class="swatch__value">#000000</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--color-white); border: 1px solid var(--color-gray-200);"></div>
+          <div class="swatch__label">
+            <span class="swatch__name">--color-white</span>
+            <span class="swatch__value">#FFFFFF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marca sobre fondo oscuro — donde sí funciona -->
+      <div class="dark-context">
+        <h3 style="margin-top: 0;">Marca sobre fondo oscuro</h3>
+        <p style="color: var(--color-yellow);">Texto en amarillo sobre negro — 19.56:1 ✅</p>
+        <p style="color: var(--color-cyan);">Texto en cyan sobre negro — 16.75:1 ✅</p>
+        <p style="color: var(--color-magenta);">Texto en magenta sobre negro — 6.70:1 ✅</p>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- PALETA — grises                                -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Escala de grises</h2>
+      <p class="showcase__subtitle">--color-gray-50 a --color-gray-900 · usar siempre estos, no los deprecated --gray-1..5</p>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-50);"></div><div class="swatch__label"><span class="swatch__name">gray-50</span><span class="swatch__value">#fafafa</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-100);"></div><div class="swatch__label"><span class="swatch__name">gray-100</span><span class="swatch__value">#f5f5f5</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-200);"></div><div class="swatch__label"><span class="swatch__name">gray-200</span><span class="swatch__value">#e5e5e5</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-300);"></div><div class="swatch__label"><span class="swatch__name">gray-300</span><span class="swatch__value">#d4d4d4</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-400);"></div><div class="swatch__label"><span class="swatch__name">gray-400</span><span class="swatch__value">#a3a3a3</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-500);"></div><div class="swatch__label"><span class="swatch__name">gray-500</span><span class="swatch__value">#737373</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-600);"></div><div class="swatch__label"><span class="swatch__name">gray-600</span><span class="swatch__value">#525252</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-700);"></div><div class="swatch__label"><span class="swatch__name">gray-700</span><span class="swatch__value">#404040</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-800);"></div><div class="swatch__label"><span class="swatch__name">gray-800</span><span class="swatch__value">#262626</span></div></div>
+        <div class="swatch"><div class="swatch__color" style="background: var(--color-gray-900);"></div><div class="swatch__label"><span class="swatch__name">gray-900</span><span class="swatch__value">#171717</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- PALETA — acentos funcionales                    -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Colores de acento funcional</h2>
+      <p class="showcase__subtitle">Estados UI con dos variantes: bright (fills/fondos oscuros) y text (texto legible sobre blanco)</p>
+
+      <h3 class="showcase__h2">Para texto sobre fondo claro — usar <code>--accent-*-text</code></h3>
+      <p class="showcase__note" style="margin-bottom: var(--space-4);">
+        Versiones oscurecidas con ratio AA (6:1+ sobre blanco). Usar siempre que el color sea texto legible.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-bottom: var(--space-8);">
+        <div>
+          <p style="color: var(--accent-error-text); font-weight: var(--font-weight-medium);">Error: campo obligatorio</p>
+          <code style="font-size: 0.7rem;">--accent-error-text<br>#c41134 · 6.04:1</code>
+        </div>
+        <div>
+          <p style="color: var(--accent-info-text); font-weight: var(--font-weight-medium);">Info: sesión caduca</p>
+          <code style="font-size: 0.7rem;">--accent-info-text<br>#1666a5 · 6.04:1</code>
+        </div>
+        <div>
+          <p style="color: var(--accent-warning-text); font-weight: var(--font-weight-medium);">Aviso: irreversible</p>
+          <code style="font-size: 0.7rem;">--accent-warning-text<br>#825b00 · 6.09:1</code>
+        </div>
+        <div>
+          <p style="color: var(--accent-secondary-text); font-weight: var(--font-weight-medium);">OK: guardado</p>
+          <code style="font-size: 0.7rem;">--accent-secondary-text<br>#007061 · 6.02:1</code>
+        </div>
+      </div>
+
+      <h3 class="showcase__h2">Para fills, iconos y fondos oscuros — usar <code>--accent-*</code></h3>
+      <p class="showcase__note" style="margin-bottom: var(--space-4);">
+        Versiones brillantes. Solo para fills, backgrounds, iconos grandes o texto sobre fondo oscuro. No como texto sobre blanco.
+      </p>
+      <div class="swatches" style="margin-bottom: var(--space-4);">
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--accent-primary);"></div>
+          <div class="swatch__label"><span class="swatch__name">accent-primary</span><span class="swatch__value">#0055ff</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--accent-secondary);"></div>
+          <div class="swatch__label"><span class="swatch__name">accent-secondary</span><span class="swatch__value">#00bfa6</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--accent-warning);"></div>
+          <div class="swatch__label"><span class="swatch__name">accent-warning</span><span class="swatch__value">#ffb300</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--accent-error);"></div>
+          <div class="swatch__label"><span class="swatch__name">accent-error</span><span class="swatch__value">#ff1744</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--accent-info);"></div>
+          <div class="swatch__label"><span class="swatch__name">accent-info</span><span class="swatch__value">#2196f3</span></div>
+        </div>
+      </div>
+      <div class="dark-context">
+        <p style="color: var(--accent-error);">Error brillante sobre gray-900</p>
+        <p style="color: var(--accent-info);">Info brillante sobre gray-900</p>
+        <p style="color: var(--accent-warning);">Warning brillante sobre gray-900</p>
+        <p style="color: var(--accent-secondary);">Secondary brillante sobre gray-900</p>
+      </div>
+
+      <p class="showcase__note" style="margin-top: var(--space-4);">
+        <code>--accent-*-bright</code> son aliases de <code>--accent-*</code> (mismo valor, nombre explícito para uso sobre fondo oscuro).
+        <code>--accent-primary</code> (#0055ff) pasa AA como texto — es el único que no necesita variante <code>-text</code>.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ALIASES CROMÁTICOS                              -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Aliases cromáticos directos</h2>
+      <p class="showcase__subtitle">Atajos para los tokens semánticos más frecuentes</p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+        <div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--color-bg);"></div>
+            <div class="swatch__label">
+              <span class="swatch__name">--color-bg</span>
+              <span class="swatch__value">→ --color-surface-primary</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--color-fg);"></div>
+            <div class="swatch__label">
+              <span class="swatch__name">--color-fg</span>
+              <span class="swatch__value">→ --color-text-primary</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="swatch">
+            <div class="swatch__color" style="background: var(--color-dim);"></div>
+            <div class="swatch__label">
+              <span class="swatch__name">--color-dim</span>
+              <span class="swatch__value">→ --color-text-muted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- WEIGHTS Y LINE HEIGHTS                         -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Weights y line-heights</h2>
+      <p class="showcase__subtitle">5 pesos disponibles, 3 line-heights</p>
+
+      <h3 class="showcase__h2">Font weights</h3>
+      <div style="font-size: var(--text-medium);">
+        <div style="font-weight: var(--font-weight-light); margin-bottom: var(--space-2);">
+          <code style="font-size: var(--text-small); font-weight: 400;">--font-weight-light (300)</code> — Light weight
+        </div>
+        <div style="font-weight: var(--font-weight-normal); margin-bottom: var(--space-2);">
+          <code style="font-size: var(--text-small); font-weight: 400;">--font-weight-normal (400)</code> — Normal weight
+        </div>
+        <div style="font-weight: var(--font-weight-medium); margin-bottom: var(--space-2);">
+          <code style="font-size: var(--text-small); font-weight: 400;">--font-weight-medium (500)</code> — Medium weight
+        </div>
+        <div style="font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2);">
+          <code style="font-size: var(--text-small); font-weight: 400;">--font-weight-semibold (600)</code> — Semibold weight
+        </div>
+        <div style="font-weight: var(--font-weight-bold); margin-bottom: var(--space-2);">
+          <code style="font-size: var(--text-small); font-weight: 400;">--font-weight-bold (700)</code> — Bold weight
+        </div>
+      </div>
+
+      <h3 class="showcase__h2">Line heights</h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+        <div style="line-height: var(--line-height-tight); background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base);">
+          <code style="font-size: var(--text-small);">--line-height-tight (1.2)</code>
+          <p style="font-size: var(--text-small); margin-top: var(--space-2);">Texto de ejemplo con line-height tight. Cada línea está más cercana a la siguiente, creando bloques densos de texto.</p>
+        </div>
+        <div style="line-height: var(--line-height-normal); background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base);">
+          <code style="font-size: var(--text-small);">--line-height-normal (1.5)</code>
+          <p style="font-size: var(--text-small); margin-top: var(--space-2);">Texto de ejemplo con line-height normal. Equilibrio entre densidad y legibilidad para textos corridos.</p>
+        </div>
+        <div style="line-height: var(--line-height-relaxed); background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base);">
+          <code style="font-size: var(--text-small);">--line-height-relaxed (1.625)</code>
+          <p style="font-size: var(--text-small); margin-top: var(--space-2);">Texto de ejemplo con line-height relaxed. Máxima respiración vertical, ideal para bloques largos de lectura.</p>
+        </div>
+      </div>
+
+      <h3 class="showcase__h2">Letter spacing</h3>
+      <div style="font-size: var(--text-medium);">
+        <div style="letter-spacing: var(--letter-spacing-tight); margin-bottom: var(--space-3);">
+          <code style="font-size: var(--text-small);">--letter-spacing-tight (-0.02em)</code> — Tracking apretado
+        </div>
+        <div style="letter-spacing: var(--letter-spacing-normal); margin-bottom: var(--space-3);">
+          <code style="font-size: var(--text-small);">--letter-spacing-normal (0)</code> — Tracking neutro
+        </div>
+        <div style="letter-spacing: var(--letter-spacing-wide); margin-bottom: var(--space-3);">
+          <code style="font-size: var(--text-small);">--letter-spacing-wide (0.02em)</code> — Tracking abierto
+        </div>
+        <div style="letter-spacing: var(--letter-spacing-display); text-transform: uppercase; font-weight: var(--font-weight-bold); margin-bottom: var(--space-3);">
+          <code style="font-size: var(--text-small); letter-spacing: 0; text-transform: none; font-weight: 400;">--letter-spacing-display (0.35em)</code> — DISPLAY UPPERCASE
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ESPACIADO — escala áurea                        -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Escala de espaciado (áurea)</h2>
+      <p class="showcase__subtitle">Cada paso multiplica ~φ (1.618) · base 1rem = 16px</p>
+      <div class="spacing-scale">
+        <div class="spacing-row"><span class="spacing-label">--space-1 · 0.309rem</span><div class="spacing-bar" style="width: var(--space-1);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-2 · 0.5rem</span><div class="spacing-bar" style="width: var(--space-2);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-3 · 0.618rem</span><div class="spacing-bar" style="width: var(--space-3);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-4 · 1rem</span><div class="spacing-bar" style="width: var(--space-4);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-5 · 1.309rem</span><div class="spacing-bar" style="width: var(--space-5);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-6 · 1.618rem</span><div class="spacing-bar" style="width: var(--space-6);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-8 · 2rem</span><div class="spacing-bar" style="width: var(--space-8);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-10 · 2.618rem</span><div class="spacing-bar" style="width: var(--space-10);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-12 · 3rem</span><div class="spacing-bar" style="width: var(--space-12);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-16 · 4.236rem</span><div class="spacing-bar" style="width: var(--space-16);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-20 · 5rem</span><div class="spacing-bar" style="width: var(--space-20);"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-24 · 6.854rem</span><div class="spacing-bar" style="width: var(--space-24);"></div></div>
+      </div>
+      <p class="showcase__note">
+        Tokens semánticos dimensionales:
+        <code>--space-card-padding</code> (3.618rem),
+        <code>--space-card-image</code> (13.708rem),
+        <code>--space-grid-min</code> (15.326rem),
+        <code>--space-container-max</code> (101.9rem).
+        Los nombres antiguos en píxeles siguen como aliases deprecated.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- BOTONES                                         -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Botones</h2>
+      <p class="showcase__subtitle">.btn + variantes modificadoras</p>
+
+      <h3 class="showcase__h2">Variantes</h3>
+      <div class="component-grid">
+        <button class="btn btn--primary">Primary</button>
+        <button class="btn btn--secondary">Secondary</button>
+        <button class="btn btn--ghost">Ghost</button>
+        <button class="btn btn--primary" disabled>Disabled</button>
+      </div>
+
+      <h3 class="showcase__h2">Especiales</h3>
+      <div class="component-grid">
+        <button class="btn btn--circular">●</button>
+        <button class="btn btn--cta-hero">CTA Hero</button>
+        <button class="btn btn--back-to-top">↑ Top</button>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- CARDS                                           -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Cards</h2>
+      <p class="showcase__subtitle">.card con slots __header, __title, __body, __text</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--space-4);">
+        <article class="card">
+          <div class="card__header">
+            <h3 class="card__title">Card estándar</h3>
+          </div>
+          <div class="card__body">
+            <p class="card__text">
+              Contenido de ejemplo. Usa los tokens semánticos del sistema para texto, espaciado y fondos.
+            </p>
+          </div>
+        </article>
+
+        <article class="card card--warning">
+          <div class="card__header">
+            <h3 class="card__title">Card — warning</h3>
+          </div>
+          <div class="card__body">
+            <p class="card__text">
+              Variante modificadora <code>.card--warning</code>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SOMBRAS Y RADIOS                                -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Sombras y radios</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-6); padding: var(--space-4);">
+        <div style="background: var(--color-surface-primary); padding: var(--space-4); box-shadow: var(--shadow-xs); border-radius: var(--border-radius-base);">shadow-xs</div>
+        <div style="background: var(--color-surface-primary); padding: var(--space-4); box-shadow: var(--shadow-sm); border-radius: var(--border-radius-base);">shadow-sm</div>
+        <div style="background: var(--color-surface-primary); padding: var(--space-4); box-shadow: var(--shadow-base); border-radius: var(--border-radius-base);">shadow-base</div>
+        <div style="background: var(--color-surface-primary); padding: var(--space-4); box-shadow: var(--shadow-lg); border-radius: var(--border-radius-lg);">shadow-lg</div>
+        <div style="background: var(--color-surface-primary); padding: var(--space-4); box-shadow: var(--shadow-xl); border-radius: var(--border-radius-lg);">shadow-xl</div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SPACING FLUIDO                                  -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Spacing fluido</h2>
+      <p class="showcase__subtitle">Tokens responsivos con clamp() para gaps y paddings</p>
+
+      <div class="spacing-scale">
+        <div class="spacing-row">
+          <span class="spacing-label">--gap · clamp(1.5rem, 4vw, 3.5rem)</span>
+          <div class="spacing-bar" style="width: var(--gap); background: var(--color-cyan);"></div>
+        </div>
+        <div class="spacing-row">
+          <span class="spacing-label">--pad · clamp(1.2rem, 3vw, 2.5rem)</span>
+          <div class="spacing-bar" style="width: var(--pad); background: var(--color-magenta);"></div>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        <code>--gap</code> para grids, <code>--pad</code> para contenedores. Escalan con el viewport, sin breakpoints.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- MEDIA — aspect ratios y object fit              -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Media tokens</h2>
+      <p class="showcase__subtitle">Aspect ratios y object-fit como tokens del sistema</p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+        <div>
+          <div style="aspect-ratio: var(--aspect-ratio-landscape); background: var(--color-gray-200); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+            <code style="font-size: var(--text-small);">16 / 9</code>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: var(--text-small); margin-top: var(--space-2);">--aspect-ratio-landscape</p>
+        </div>
+        <div>
+          <div style="aspect-ratio: var(--aspect-ratio-square); background: var(--color-gray-200); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+            <code style="font-size: var(--text-small);">1 / 1</code>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: var(--text-small); margin-top: var(--space-2);">--aspect-ratio-square</p>
+        </div>
+        <div>
+          <div style="aspect-ratio: var(--aspect-ratio-reel); background: var(--color-gray-200); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; max-height: 12rem;">
+            <code style="font-size: var(--text-small);">9 / 16</code>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: var(--text-small); margin-top: var(--space-2);">--aspect-ratio-reel</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SCROLL TO TOP — componente .c-scroll-top        -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Scroll to Top</h2>
+      <p class="showcase__subtitle">.c-scroll-top · componente flotante con animación</p>
+
+      <div style="position: relative; background: var(--color-gray-100); border-radius: var(--border-radius-base); padding: var(--space-8); min-height: 8rem;">
+        <button class="c-scroll-top is-visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" aria-label="Volver al inicio">
+          <div class="c-scroll-top__text">Top</div>
+          <div class="c-scroll-top__line"></div>
+          <div class="c-scroll-top__icon">↑</div>
+        </button>
+        <p style="color: var(--color-text-muted); font-size: var(--text-small);">
+          Fijado abajo-derecha. Clase <code>.is-visible</code> controla la aparición con fade + translateY.
+          Animación <code>bounce-up</code> en el icono.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SLIDER                                          -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Slider</h2>
+      <p class="showcase__subtitle">.c-slider · navegación horizontal por slides</p>
+
+      <div style="position: relative; height: 12rem; border-radius: var(--border-radius-base); overflow: hidden;">
+        <div class="c-slider" data-slider-demo>
+          <div class="c-slider__track" data-track>
+            <div class="c-slider__slide" style="background: var(--color-cyan); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: var(--text-large); font-weight: var(--font-weight-bold); color: var(--color-black);">Slide 1</span>
+            </div>
+            <div class="c-slider__slide" style="background: var(--color-magenta); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: var(--text-large); font-weight: var(--font-weight-bold); color: var(--color-white);">Slide 2</span>
+            </div>
+            <div class="c-slider__slide" style="background: var(--color-yellow); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: var(--text-large); font-weight: var(--font-weight-bold); color: var(--color-black);">Slide 3</span>
+            </div>
+          </div>
+          <button class="c-slider__prev" aria-label="Anterior"></button>
+          <button class="c-slider__next" aria-label="Siguiente"></button>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Click izquierda/derecha para navegar. Transición: <code>cubic-bezier(0.16, 1, 0.3, 1)</code>.
+        JS: <code>translateX(-N * slider.offsetWidth)</code> por slide. Loop infinito con módulo.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FADE SCROLL                                     -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Fade Scroll</h2>
+      <p class="showcase__subtitle">.c-fade-scroll · opacidad controlada por scroll position</p>
+
+      <div style="background: var(--color-gray-100); padding: var(--space-6); border-radius: var(--border-radius-base);">
+        <p style="font-size: var(--text-small);">
+          Patrón CSS + JS. El elemento desaparece gradualmente al hacer scroll.
+        </p>
+        <div style="font-family: var(--font-mono); font-size: var(--text-small); margin-top: var(--space-4); background: var(--color-surface-primary); padding: var(--space-4); border-radius: var(--border-radius-base);">
+          <code>data-fade-start="100"</code> — scroll en px donde empieza el fade<br>
+          <code>data-fade-end="400"</code> — scroll en px donde opacity llega a 0<br>
+          <code>opacity = 1 - (scrollY - start) / (end - start)</code>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Usado en sergiofores para el hero section. La clase <code>.c-fade-scroll</code> aplica
+        <code>transition: opacity 0.1s linear</code> y <code>will-change: opacity</code>.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- PAGEHEADER + NAVEGACIÓN                        -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Header y navegación</h2>
+      <p class="showcase__subtitle">.pageheader + .menu · sistema completo de cabecera</p>
+
+      <div style="position: relative; background: var(--color-gray-900); border-radius: var(--border-radius-base); overflow: hidden;">
+        <header class="pageheader" style="position: relative;">
+          <div class="pageheader__container">
+            <a href="#" class="pageheader__logo" style="color: var(--color-white); font-weight: var(--font-weight-bold);">Logo</a>
+            <nav class="menu">
+              <ul class="menu__list" style="display: flex; gap: var(--space-4); list-style: none;">
+                <li class="menu__item"><a class="menu__link menu__link--active" style="color: var(--color-white);">Inicio</a></li>
+                <li class="menu__item"><a class="menu__link" style="color: var(--color-gray-300);">Proyectos</a></li>
+                <li class="menu__item"><a class="menu__link" style="color: var(--color-gray-300);">Contacto</a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+      </div>
+
+      <p class="showcase__note">
+        Variantes: <code>.pageheader--fixed</code>, <code>--sticky</code>, <code>--transparent</code>, <code>--dynamic</code>.
+        <code>.menu--mobile-toggle</code> para hamburger en mobile.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- HERO                                            -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Hero</h2>
+      <p class="showcase__subtitle">.hero-master · sección de impacto visual</p>
+
+      <div class="hero-master" style="position: relative; background: var(--color-gray-800); border-radius: var(--border-radius-base); overflow: hidden; padding: var(--space-16) var(--space-8); text-align: center;">
+        <h3 class="hero-title-master" style="color: var(--color-white); margin: 0;">Título Hero</h3>
+        <p class="hero-subtitle-master" style="color: var(--color-gray-300); margin-top: var(--space-3);">Subtítulo con descripción breve del proyecto o servicio</p>
+        <div class="hero-actions-master" style="margin-top: var(--space-6); display: flex; gap: var(--space-4); justify-content: center;">
+          <button class="btn btn--primary">Acción principal</button>
+          <button class="btn btn--ghost" style="color: var(--color-white); border-color: var(--color-white);">Secundaria</button>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Variantes: <code>.hero-master--fullscreen</code> (100svh), <code>--image</code> (background-image).
+        <code>.hero-title-master--inverse</code> para texto claro sobre fondo oscuro.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FEATURES CARDS                                  -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Features Cards</h2>
+      <p class="showcase__subtitle">.features__card · 8 variaciones para landing pages</p>
+
+      <h3 class="showcase__h2">Estándar</h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+        <article class="features__card">
+          <div class="features__card-content">
+            <span class="features__card-category">Categoría</span>
+            <h4 class="features__card-title">Card estándar</h4>
+            <p class="features__card-description">Descripción del feature con texto de ejemplo.</p>
+          </div>
+        </article>
+        <article class="features__card features__card--centered">
+          <div class="features__card-content">
+            <h4 class="features__card-title">Centered</h4>
+            <p class="features__card-description">Variante centrada sin categoría.</p>
+          </div>
+        </article>
+        <article class="features__card" style="background: var(--color-cyan);">
+          <div class="features__card-content">
+            <h4 class="features__card-title">Color BG</h4>
+            <p class="features__card-description">Variante con fondo de color de marca.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="showcase__note">
+        Otras variantes: <code>--bg-only</code> (fondo imagen), <code>--circular</code> (aspect-ratio 1:1),
+        <code>--clickable</code> (hover scale), <code>--two-cols</code> / <code>--two-cols-reverse</code> (imagen + texto).
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- NOTIFICATION                                    -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Notificaciones</h2>
+      <p class="showcase__subtitle">.notification · alertas y avisos</p>
+
+      <div class="notification" style="margin: var(--space-4) 0;">
+        <h4>Aviso informativo</h4>
+        <p>Contenido de la notificación con información relevante para el usuario.</p>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FORMULARIOS                                      -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Formularios</h2>
+      <p class="showcase__subtitle">.form · campos, labels y estados de foco</p>
+
+      <form class="form form--constrained" style="margin: var(--space-6) 0;" novalidate>
+        <div class="form__field">
+          <label class="form__label" for="form-nombre">Nombre</label>
+          <input class="form__input" type="text" id="form-nombre" name="nombre" placeholder="Tu nombre completo">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="form-email">Email</label>
+          <input class="form__input" type="email" id="form-email" name="email" placeholder="hola@dominio.com">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="form-mensaje">Mensaje</label>
+          <textarea class="form__input" id="form-mensaje" name="mensaje" rows="4" placeholder="Escribe aquí tu mensaje…" style="resize: vertical;"></textarea>
+        </div>
+      </form>
+
+      <p class="showcase__note">
+        Clases: <code>.form</code> (contenedor flex-column), <code>.form--constrained</code> (max-width áureo, centrado),
+        <code>.form__field</code> (campo + label apilados), <code>.form__label</code>, <code>.form__input</code>.
+        Estado <code>:focus</code> activa borde <code>--color-accent-primary</code> + sombra de halo.
+        Funciona con <code>input</code>, <code>textarea</code> y <code>select</code>.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- DROPDOWN                                         -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Dropdown</h2>
+      <p class="showcase__subtitle">.dropdown · menú desplegable CSS puro, sin JS</p>
+
+      <div style="padding: var(--space-6) 0; min-height: var(--space-20);">
+        <div class="dropdown">
+          <button class="dropdown__trigger" type="button">
+            Secciones
+            <svg class="dropdown__arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="dropdown__content">
+            <ul class="dropdown__list" role="list">
+              <li class="dropdown__item">
+                <a class="dropdown__link" href="#">Tipografía</a>
+              </li>
+              <li class="dropdown__item">
+                <a class="dropdown__link" href="#">Colores</a>
+              </li>
+              <li class="dropdown__item">
+                <a class="dropdown__link" href="#">Componentes</a>
+              </li>
+              <li class="dropdown__item">
+                <a class="dropdown__link" href="#">Iconos</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Apertura por <code>:focus-within</code> en <code>.dropdown</code> — CSS puro, cero JavaScript.
+        <code>.dropdown__trigger</code> contiene el label y la flecha SVG (<code>.dropdown__arrow</code>).
+        <code>.dropdown__content</code> posicionado absolute bajo el trigger.
+        <code>.dropdown__list</code> → <code>.dropdown__item</code> → <code>.dropdown__link</code>.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ICONOS                                           -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Iconos</h2>
+      <p class="showcase__subtitle">.icon · SVG inline escalado en em, 4 tamaños</p>
+
+      <div style="display: flex; align-items: center; gap: var(--space-8); padding: var(--space-6) 0; flex-wrap: wrap;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2);">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">.icon</span>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">1em</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2);">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">.icon--sm</span>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">1.25em</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2);">
+          <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">.icon--lg</span>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">1.5em</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2);">
+          <svg class="icon icon--xl" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">.icon--xl</span>
+          <span style="font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-text-muted);">2em</span>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Clase base <code>.icon</code>: <code>1em × 1em</code>, <code>stroke: currentColor</code>, <code>fill: none</code>, <code>stroke-width: 2</code>.
+        Escala relativa al <code>font-size</code> del contexto — coherente en cualquier tamaño de texto.
+        Modificadores: <code>--sm</code> 1.25em · <code>--lg</code> 1.5em · <code>--xl</code> 2em.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- CODE WINDOWS                                    -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Code Windows</h2>
+      <p class="showcase__subtitle">.c-code · ventanas de código con syntax highlighting CSS puro</p>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-6); margin-block: var(--space-6);">
+
+        <!-- CSS -->
+        <div class="c-code">
+          <div class="c-code__header">
+            <div class="c-code__dots">
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+            </div>
+            <span class="c-code__title">tokens.css</span>
+          </div>
+          <div class="c-code__body">
+            <pre><code><span class="c-code__comment">/* tokens.css */</span>
+<span class="c-code__tag">:root</span> {
+  <span class="c-code__property">--text-large</span>: <span class="c-code__value">clamp(2.618rem, calc(2.4rem + 1.09vw), 3.236rem)</span>;
+  <span class="c-code__property">--color-cyan</span>: <span class="c-code__value">#00FFFF</span>;
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- HTML -->
+        <div class="c-code">
+          <div class="c-code__header">
+            <div class="c-code__dots">
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+            </div>
+            <span class="c-code__title">index.html</span>
+          </div>
+          <div class="c-code__body">
+            <pre><code>&lt;<span class="c-code__tag">section</span> <span class="c-code__property">class</span>=<span class="c-code__string">"c-hero"</span>&gt;
+  &lt;<span class="c-code__tag">h1</span>&gt;Título principal&lt;/<span class="c-code__tag">h1</span>&gt;
+  &lt;<span class="c-code__tag">p</span>&gt;Subtítulo del proyecto&lt;/<span class="c-code__tag">p</span>&gt;
+&lt;/<span class="c-code__tag">section</span>&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="c-code">
+          <div class="c-code__header">
+            <div class="c-code__dots">
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+              <span class="c-code__dot"></span>
+            </div>
+            <span class="c-code__title">slider.js</span>
+          </div>
+          <div class="c-code__body">
+            <pre><code><span class="c-code__keyword">const</span> slider = document.querySelector(<span class="c-code__string">'[data-slider]'</span>);
+<span class="c-code__comment">// translateX en px absolutos</span>
+slider.style.transform = <span class="c-code__string">`translateX(-${offset}px)`</span>;</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="showcase__note">
+        Ventana de código estilo terminal con barra de título (3 dots + nombre de archivo).
+        Syntax highlighting mediante clases semánticas CSS puro, sin JavaScript:
+        <code>.c-code__keyword</code> (magenta) · <code>.c-code__string</code> (yellow) ·
+        <code>.c-code__comment</code> (gray-500, italic) · <code>.c-code__property</code> (cyan) ·
+        <code>.c-code__value</code> (accent-secondary) · <code>.c-code__tag</code> (accent-error).
+        Fondo <code>--color-gray-900</code>, texto <code>--color-gray-100</code>,
+        <code>overflow-x: auto</code> en pre para código largo.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER COMPONENT                                -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Footer</h2>
+      <p class="showcase__subtitle">.footer · pie de página con brand, links y social</p>
+
+      <div style="background: var(--color-gray-900); border-radius: var(--border-radius-base); overflow: hidden; padding: var(--space-8); color: var(--color-gray-300);">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-6);">
+          <div>
+            <h4 style="color: var(--color-white); margin: 0 0 var(--space-3);">Brand</h4>
+            <p style="font-size: var(--text-small);">Descripción breve del proyecto o empresa.</p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-white); margin: 0 0 var(--space-3);">Enlaces</h4>
+            <ul style="list-style: none; padding: 0; font-size: var(--text-small);">
+              <li style="margin-bottom: var(--space-1);"><a href="#" style="color: var(--color-gray-400);">Inicio</a></li>
+              <li style="margin-bottom: var(--space-1);"><a href="#" style="color: var(--color-gray-400);">Proyectos</a></li>
+              <li><a href="#" style="color: var(--color-gray-400);">Contacto</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color: var(--color-white); margin: 0 0 var(--space-3);">Social</h4>
+            <p style="font-size: var(--text-small);">Instagram · GitHub · YouTube</p>
+          </div>
+        </div>
+        <div style="border-top: 1px solid var(--color-gray-700); margin-top: var(--space-6); padding-top: var(--space-4); font-size: var(--text-small);">
+          © 2026 Sergio Forés
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        Variantes: <code>.footer--light</code>, <code>--accent</code>, <code>--tall</code>.
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- GRIDS                                           -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Grid systems</h2>
+      <p class="showcase__subtitle">Variantes de grid disponibles en layout.css</p>
+
+      <h3 class="showcase__h2">.grid--2-col</h3>
+      <div class="grid grid--2-col" style="margin-bottom: var(--space-6);">
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">1/2</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">2/2</div>
+      </div>
+
+      <h3 class="showcase__h2">.grid--3-col</h3>
+      <div class="grid grid--3-col" style="margin-bottom: var(--space-6);">
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">1/3</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">2/3</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">3/3</div>
+      </div>
+
+      <h3 class="showcase__h2">.grid--4-col</h3>
+      <div class="grid grid--4-col" style="margin-bottom: var(--space-6);">
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">1</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">2</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">3</div>
+        <div style="background: var(--color-gray-100); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">4</div>
+      </div>
+
+      <h3 class="showcase__h2">.grid--responsive-phi</h3>
+      <div class="grid grid--responsive-phi" style="margin-bottom: var(--space-6);">
+        <div style="background: var(--color-cyan); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">auto-fit</div>
+        <div style="background: var(--color-cyan); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">minmax(250px, 1fr)</div>
+        <div style="background: var(--color-cyan); padding: var(--space-4); border-radius: var(--border-radius-base); text-align: center; font-family: var(--font-mono); font-size: var(--text-small);">con gap áureo</div>
+      </div>
+
+      <p class="showcase__note">
+        Otras variantes: <code>.grid--2-col-phi</code>, <code>--4-col-phi</code>, <code>--responsive-compact</code> (gap: 0),
+        <code>--responsive-wide</code>, <code>.grid--cards</code>, <code>.grid--12-col</code>.
+        Column spans: <code>.col-span-3/4/6/8/9</code>.
+      </p>
+
+      <h3 class="showcase__h2" style="margin-top: var(--space-10);">.o-grid--breathing — respiración asimétrica</h3>
+      <p class="showcase__note" style="margin-bottom: var(--space-4);">
+        Grid editorial donde los hijos rompen el alineamiento rígido. Los offsets verticales
+        y horizontales siguen la <strong>escala áurea inversa</strong> (φ⁻⁵ a φ⁻²) — misma
+        proporción que el spacing, distinta unidad (% en vez de rem, porque el offset es
+        proporcional al contenedor). Tokens: <code>--offset-sm/md/lg/xl</code>.
+      </p>
+
+      <!-- Comparativa: 4 niveles de offset vertical -->
+      <h4 style="font-size: var(--text-small); font-weight: var(--font-weight-medium); margin-bottom: var(--space-3);">Escala de offset vertical (φ⁻⁵ → φ⁻²)</h4>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-8);">
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); min-height: 180px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-top-sm" style="background: var(--color-gray-900); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: flex-end; padding: var(--space-2);">
+              <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">offset-top-sm</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">--offset-sm: 9%<br>φ⁻⁵ · sutil</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); min-height: 180px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-top-md" style="background: var(--color-gray-900); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: flex-end; padding: var(--space-2);">
+              <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">offset-top-md</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">--offset-md: 14.6%<br>φ⁻⁴ · suave</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); min-height: 180px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-top-lg" style="background: var(--color-gray-900); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: flex-end; padding: var(--space-2);">
+              <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">offset-top-lg</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">--offset-lg: 23.6%<br>φ⁻³ · estándar</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); min-height: 180px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-top-xl" style="background: var(--color-gray-900); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: flex-end; padding: var(--space-2);">
+              <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">offset-top-xl</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">--offset-xl: 38.2%<br>φ⁻² · dramático</code>
+        </div>
+      </div>
+
+      <!-- Comparativa: offset en las 4 direcciones -->
+      <h4 style="font-size: var(--text-small); font-weight: var(--font-weight-medium); margin-top: var(--space-8); margin-bottom: var(--space-3);">Offset en las 4 direcciones (con offset-lg)</h4>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-6);">
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); height: 160px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-top-lg" style="background: var(--color-cyan); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem;">↓ top</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">offset-top-lg</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); height: 160px; display: flex; flex-direction: column;">
+            <div class="o-grid__offset-bottom-lg" style="background: var(--color-magenta); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-white);">↑ bottom</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">offset-bottom-lg</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); height: 160px; display: flex; align-items: stretch;">
+            <div class="o-grid__offset-left-lg" style="background: var(--color-yellow); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem;">→ left</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">offset-left-lg</code>
+        </div>
+        <div>
+          <div style="background: var(--color-gray-100); padding: var(--space-2); border-radius: var(--border-radius-base); height: 160px; display: flex; align-items: stretch;">
+            <div class="o-grid__offset-right-lg" style="background: var(--color-gray-900); flex: 1; border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-white);">← right</span>
+            </div>
+          </div>
+          <code style="font-size: 0.7rem; display: block; margin-top: var(--space-2);">offset-right-lg</code>
+        </div>
+      </div>
+
+      <p class="showcase__note">
+        <strong>Tokens:</strong> <code>--offset-sm</code> (9%, φ⁻⁵), <code>--offset-md</code> (14.6%, φ⁻⁴),
+        <code>--offset-lg</code> (23.6%, φ⁻³), <code>--offset-xl</code> (38.2%, φ⁻²).<br>
+        <strong>Top:</strong> <code>.o-grid__offset-top-sm/md/lg/xl</code>.
+        <strong>Bottom:</strong> <code>.o-grid__offset-bottom-sm/md/lg/xl</code>.<br>
+        <strong>Left:</strong> <code>.o-grid__offset-left-sm/md/lg/xl</code>.
+        <strong>Right:</strong> <code>.o-grid__offset-right-sm/md/lg/xl</code>.<br>
+        <strong>Layout:</strong> <code>.o-grid--breathing</code> (55/45 en desktop, stack en mobile),
+        <code>.o-grid__span-rows</code>, <code>.o-grid__full</code>.<br>
+        Logical properties: top = block-start, bottom = block-end, left = inline-start, right = inline-end.
+      </p>
+
+      <!-- Posicionamiento de hijos en grid (place-self) -->
+      <h3 class="showcase__h2" style="margin-top: var(--space-10);">Posicionamiento de hijos en grid (place-self)</h3>
+      <p class="showcase__note" style="margin-bottom: var(--space-4);">
+        Grid 3×3 donde cada celda demuestra una combinación de <code>justify-self</code> + <code>align-self</code>.
+        El elemento oscuro (~60×40px) se posiciona dentro de su celda de 120px de altura.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-bottom: var(--space-8);">
+
+        <!-- Fila 1 -->
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: start; align-self: start; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">start start</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: center; align-self: start; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">center start</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: end; align-self: start; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">end start</span>
+          </div>
+        </div>
+
+        <!-- Fila 2 -->
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: start; align-self: center; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">start center</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: center; align-self: center; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">center center</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: end; align-self: center; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">end center</span>
+          </div>
+        </div>
+
+        <!-- Fila 3 -->
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: start; align-self: end; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">start end</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: center; align-self: end; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">center end</span>
+          </div>
+        </div>
+        <div style="background: var(--color-gray-100); height: 120px; border-radius: var(--border-radius-base); display: grid;">
+          <div style="width: 60px; height: 40px; background: var(--color-gray-900); border-radius: var(--border-radius-base); justify-self: end; align-self: end; display: flex; align-items: center; justify-content: center;">
+            <span style="color: var(--color-white); font-family: var(--font-mono); font-size: 0.7rem;">end end</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Grid placement (grid-column / grid-row) -->
+      <h3 class="showcase__h2" style="margin-top: var(--space-10);">Grid placement (grid-column / grid-row)</h3>
+      <p class="showcase__note" style="margin-bottom: var(--space-4);">
+        Grid de 3 columnas y 3 filas. Los hijos se posicionan con <code>grid-column</code> y <code>grid-row</code>
+        explícitos — span de columnas, span de filas, ancho completo y celda concreta.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 80px); gap: var(--space-3); margin-bottom: var(--space-6);">
+
+        <!-- span 2 columnas, fila 1 -->
+        <div style="grid-column: 1 / 3; grid-row: 1; background: var(--color-cyan); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; padding: var(--space-3);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem;">grid-column: 1 / 3<br>grid-row: 1</span>
+        </div>
+
+        <!-- span 2 filas, columna 3 -->
+        <div style="grid-column: 3; grid-row: 1 / 3; background: var(--color-magenta); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; padding: var(--space-3);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-white); text-align: center;">grid-column: 3<br>grid-row: 1 / 3</span>
+        </div>
+
+        <!-- col 1, fila 2 -->
+        <div style="grid-column: 1; grid-row: 2; background: var(--color-gray-100); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; padding: var(--space-3);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem;">grid-column: 1<br>grid-row: 2</span>
+        </div>
+
+        <!-- celda concreta col 2, fila 2 -->
+        <div style="grid-column: 2; grid-row: 2; background: var(--color-gray-100); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; padding: var(--space-3);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem;">grid-column: 2<br>grid-row: 2</span>
+        </div>
+
+        <!-- ancho completo — como .o-grid__full -->
+        <div style="grid-column: 1 / -1; grid-row: 3; background: var(--color-yellow); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; padding: var(--space-3);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem;">grid-column: 1 / -1 — ancho completo (≡ .o-grid__full)</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- CONTAINERS                                      -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Containers</h2>
+      <p class="showcase__subtitle">.container-master · max-width con padding variants</p>
+
+      <div style="background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base); margin-bottom: var(--space-4);">
+        <div class="container-master" style="background: var(--color-surface-primary); padding: var(--space-4); border: 1px dashed var(--color-gray-300);">
+          <code style="font-size: var(--text-small);">.container-master</code> — padding estándar
+        </div>
+      </div>
+      <div style="background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base); margin-bottom: var(--space-4);">
+        <div class="container-master container-master--compact" style="background: var(--color-surface-primary); padding: var(--space-4); border: 1px dashed var(--color-gray-300);">
+          <code style="font-size: var(--text-small);">.container-master--compact</code> — sin padding lateral
+        </div>
+      </div>
+      <div style="background: var(--color-gray-50); padding: var(--space-4); border-radius: var(--border-radius-base);">
+        <div class="container-master container-master--wide" style="background: var(--color-surface-primary); padding: var(--space-4); border: 1px dashed var(--color-gray-300);">
+          <code style="font-size: var(--text-small);">.container-master--wide</code> — padding amplio
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECTION SPACING                                 -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Section spacing</h2>
+      <p class="showcase__subtitle">.section--spacing-* · ritmo vertical entre secciones</p>
+
+      <div style="background: var(--color-gray-50); border-radius: var(--border-radius-base); overflow: hidden;">
+        <div class="section section--spacing-sm" style="background: var(--color-surface-primary); border-bottom: 1px solid var(--color-gray-200);">
+          <code style="font-size: var(--text-small); padding: 0 var(--space-4);">.section--spacing-sm</code>
+        </div>
+        <div class="section section--spacing-md" style="background: var(--color-surface-primary); border-bottom: 1px solid var(--color-gray-200);">
+          <code style="font-size: var(--text-small); padding: 0 var(--space-4);">.section--spacing-md</code>
+        </div>
+        <div class="section section--spacing-lg" style="background: var(--color-surface-primary);">
+          <code style="font-size: var(--text-small); padding: 0 var(--space-4);">.section--spacing-lg</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- BORDERS Y RADIUS                                -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Border radius</h2>
+      <p class="showcase__subtitle">Escala de radios del sistema</p>
+
+      <div style="display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center;">
+        <div style="width: 5rem; height: 5rem; background: var(--color-gray-200); border-radius: var(--border-radius-none); display: flex; align-items: center; justify-content: center; font-size: var(--text-small); font-family: var(--font-mono);">none</div>
+        <div style="width: 5rem; height: 5rem; background: var(--color-gray-200); border-radius: var(--border-radius-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-small); font-family: var(--font-mono);">sm</div>
+        <div style="width: 5rem; height: 5rem; background: var(--color-gray-200); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; font-size: var(--text-small); font-family: var(--font-mono);">base</div>
+        <div style="width: 5rem; height: 5rem; background: var(--color-gray-200); border-radius: var(--border-radius-lg); display: flex; align-items: center; justify-content: center; font-size: var(--text-small); font-family: var(--font-mono);">lg</div>
+        <div style="width: 5rem; height: 5rem; background: var(--color-gray-200); border-radius: var(--border-radius-full); display: flex; align-items: center; justify-content: center; font-size: var(--text-small); font-family: var(--font-mono);">full</div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- TRANSITIONS                                     -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Transitions</h2>
+      <p class="showcase__subtitle">Duraciones y curvas de animación</p>
+
+      <h3 class="showcase__h2">Duraciones (hover para ver)</h3>
+      <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+        <div style="width: 8rem; height: 5rem; background: var(--accent-primary); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-fast) var(--ease-out); cursor: pointer;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">fast 0.15s</div>
+        <div style="width: 8rem; height: 5rem; background: var(--accent-primary); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-base) var(--ease-out); cursor: pointer;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">base 0.2s</div>
+        <div style="width: 8rem; height: 5rem; background: var(--accent-primary); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-slow) var(--ease-out); cursor: pointer;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">slow 0.6s</div>
+      </div>
+
+      <h3 class="showcase__h2">Curvas (hover para ver)</h3>
+      <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+        <div style="width: 8rem; height: 5rem; background: var(--color-magenta); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-slow) var(--ease-linear); cursor: pointer;" onmouseenter="this.style.transform='translateY(-0.5rem)'" onmouseleave="this.style.transform='translateY(0)'">linear</div>
+        <div style="width: 8rem; height: 5rem; background: var(--color-magenta); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-slow) var(--ease-out); cursor: pointer;" onmouseenter="this.style.transform='translateY(-0.5rem)'" onmouseleave="this.style.transform='translateY(0)'">ease-out</div>
+        <div style="width: 8rem; height: 5rem; background: var(--color-magenta); border-radius: var(--border-radius-base); display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: var(--text-small); font-family: var(--font-mono); transition: transform var(--duration-slow) var(--ease-custom); cursor: pointer;" onmouseenter="this.style.transform='translateY(-0.5rem)'" onmouseleave="this.style.transform='translateY(0)'">custom</div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- UTILITIES                                       -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Utilities</h2>
+      <p class="showcase__subtitle">Helpers atómicos de spacing</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--space-3); font-family: var(--font-mono); font-size: var(--text-small);">
+        <div style="background: var(--color-gray-100); border-radius: var(--border-radius-base);">
+          <div class="p0" style="background: var(--color-cyan); opacity: 0.3;">.p0</div>
+        </div>
+        <div style="background: var(--color-gray-100); border-radius: var(--border-radius-base);">
+          <div class="p3" style="background: var(--color-cyan); opacity: 0.3;">.p3</div>
+        </div>
+        <div style="background: var(--color-gray-100); border-radius: var(--border-radius-base);">
+          <div class="m0" style="background: var(--color-magenta); opacity: 0.3; padding: var(--space-2);">.m0</div>
+        </div>
+        <div style="background: var(--color-gray-100); border-radius: var(--border-radius-base); padding: var(--space-2);">
+          <div class="mb0" style="background: var(--color-magenta); opacity: 0.3; padding: var(--space-2);">.mb0</div>
+        </div>
+        <div style="background: var(--color-gray-100); border-radius: var(--border-radius-base); padding: var(--space-2);">
+          <div class="mb1" style="background: var(--color-magenta); opacity: 0.3; padding: var(--space-2);">.mb1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER DEL SHOWCASE                             -->
+    <!-- ============================================= -->
+    <section class="showcase__section">
+      <h2 class="showcase__title" style="font-size: var(--text-medium);">Cómo usar este showcase</h2>
+      <ol>
+        <li>Ejecuta <code>python3 -m http.server 8000</code> en la raíz de <code>design-system/</code>.</li>
+        <li>Abre <code>http://localhost:8000/showcase.html</code>.</li>
+        <li>Antes de cualquier cambio grande al sistema, abre el showcase y haz captura.</li>
+        <li>Después del cambio, recarga y compara. Si algo se ve distinto <strong>no</strong> previsto, el cambio introdujo regresión.</li>
+      </ol>
+      <p class="showcase__note">
+        Auditorías asociadas: <code>docs/audit-design-system-2026-04-07.md</code>,
+        <code>docs/audit-accessibility-2026-04-07.md</code>,
+        <code>docs/audit-tech-debt-2026-04-07.md</code>.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // Slider demo para showcase
+    document.querySelectorAll('[data-slider-demo]').forEach(slider => {
+      const track = slider.querySelector('[data-track]');
+      const slides = track.querySelectorAll('.c-slider__slide');
+      const total = slides.length;
+      let current = 0;
+      function goTo(n) {
+        current = (n + total) % total;
+        track.style.transform = 'translateX(-' + (current * slider.offsetWidth) + 'px)';
+      }
+      slider.querySelector('.c-slider__prev').addEventListener('click', () => goTo(current - 1));
+      slider.querySelector('.c-slider__next').addEventListener('click', () => goTo(current + 1));
+    });
+  </script>
+</body>
+</html>

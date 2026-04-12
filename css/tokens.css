@@ -13,7 +13,7 @@
  *
  *   1. Tipografía      — familia, tamaños (3), pesos, spacing
  *   2. Color de marca  — CMY puros, firma cromática
- *   3. Color gris      — escala 50..900 (usar estos, los --gray-1..5 están DEPRECATED)
+ *   3. Color gris      — escala 50..900
  *   4. Color de acento — funcionales (error, info, warning, success)
  *   5. Color semántico — aliases orientados a uso (text, surface)
  *   6. Espaciado       — escala áurea --space-1..24
@@ -88,19 +88,8 @@
   --brand-magenta: var(--color-magenta);
 
   /* ============================================================
-     3. COLOR GRIS
-     ============================================================
-     DEPRECATED: los --gray-1..5 siguen aquí solo por compatibilidad.
-     Código nuevo DEBE usar la escala --color-gray-50 a --color-gray-900.
-     Fase 2 migrará los 55 usos activos y eliminará estos tokens.
-  */
-  --gray-1: #333333;  /* DEPRECATED → --color-gray-700 (#404040) */
-  --gray-2: #666666;  /* DEPRECATED → --color-gray-500 (#737373) */
-  --gray-3: #999999;  /* DEPRECATED → --color-gray-400 (#a3a3a3) */
-  --gray-4: #CCCCCC;  /* DEPRECATED → --color-gray-300 (#d4d4d4) */
-  --gray-5: #EEEEEE;  /* DEPRECATED → --color-gray-200 (#e5e5e5) */
-
-  /* Escala de grises extendida — ESTA es la canónica */
+     3. COLOR GRIS — escala 50..900
+     ============================================================ */
   --color-gray-50: #fafafa;
   --color-gray-100: #f5f5f5;
   --color-gray-200: #e5e5e5;
@@ -197,14 +186,6 @@
   --space-card-image: 13.708rem;      /* ~219px = φ⁵ × 2  — height de imágenes en cards */
   --space-grid-min: 15.326rem;        /* ~245px = φ⁶      — minmax en grids responsive */
   --space-container-max: 101.9rem;    /* ~1630px = φ⁸     — max-width de contenedor */
-
-  /* DEPRECATED — aliases hacia los nombres semánticos.
-     Mantener hasta eliminar usos en boilerplate/legacy.
-  */
-  --space-60px: var(--space-card-padding);     /* DEPRECATED → --space-card-padding */
-  --space-220px: var(--space-card-image);      /* DEPRECATED → --space-card-image */
-  --space-250px: var(--space-grid-min);        /* DEPRECATED → --space-grid-min */
-  --space-1600px: var(--space-container-max);  /* DEPRECATED → --space-container-max */
 
   /* ESPACIADO SEMÁNTICO */
   --space-xl: var(--space-12);

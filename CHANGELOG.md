@@ -24,8 +24,10 @@
 ### Limpieza
 - utilities.css: 805 → 199 líneas (-75%), eliminada duplicación masiva
 - Typography: 4 clases deprecated eliminadas (.text-base, .text-lg, .text-sm, .text-xl)
-- Migrados 10 usos de --gray-1..5 a --color-gray-* (fuera de boilerplate/legacy)
+- `--gray-1..5` eliminados de tokens.css (cero usos reales tras muerte de legacy/boilerplate)
+- `--space-60/220/250/1600px` eliminados de tokens.css (aliases deprecated, cero consumidores)
 - Hacks dimensionales renombrados a tokens semánticos
+- Residuos eliminados: `LIMPIEZA-MANUAL.md`, `docs/decision-pendiente-boilerplate.md`, `css/utilities.css.pre-cleanup`
 
 ### Eliminados
 - `legacy/` eliminado (128 KB) — sistema CSS monolítico reemplazado por arquitectura modular
@@ -61,12 +63,12 @@
 - Fase 3: `utilities.css` limpio de 68 clases muertas (1138 → 805 líneas, −29%). Sección "Migración desde legacy" eliminada del README
 
 ### Decisiones
-- 2026-04-08: `boilerplate/` se conserva (revisión directa de Sergio: "limpio y bien diseñado"). Solo se borra su `node_modules`. Refactor para consumir tokens del padre queda como pendiente futuro no urgente.
+- 2026-04-08: `boilerplate/` se conserva. Decisión anulada por ADR-0002 (2026-04-12): eliminado.
 
-### Pendiente
-- Fase 2b: migración visual de los 55 usos de `--gray-1..5` → `--color-gray-*` (requiere revisión visual caso por caso)
-- Fase 3 manual: ejecutar rm de `legacy/`, `.archive-old-design-system/`, `boilerplate/node_modules/`
-- Fase 4: mapeo de `--space-60/220/250/1600px` a la escala áurea
+### Pendiente (resuelto en v3.0.0)
+- ~~Fase 2b: --gray-1..5~~ → eliminados (cero consumidores tras muerte legacy/boilerplate)
+- ~~Fase 3 manual: rm legacy/ .archive/ boilerplate/~~ → ejecutado en ADR-0002
+- ~~Fase 4: --space-*px~~ → eliminados (aliases deprecated, cero consumidores)
 
 ### Corrección histórica
 - La nota de v2.1.0 sobre "!important apropiado" no se corresponde con el estado actual del CSS — no hay `!important` en ningún archivo del sistema. Posiblemente eliminados en limpiezas posteriores no registradas.

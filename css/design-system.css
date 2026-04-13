@@ -8,7 +8,7 @@
  * Módulos del sistema:
  *
  * 1. tokens.css     → layer(tokens)     - Variables núcleo (colores, espaciado, tipografía)
- * 2. typography.css → layer(base)       - Universal reset + sistema tipográfico 3 tamaños
+ * 2. typography.css → layer(base)       - Universal reset + sistema tipográfico (4 base + display)
  * 3. layout.css     → layer(layout)     - Grids, containers y layout system (sin :root — vars en tokens)
  * 4. components.css → layer(components) - Componentes UI reutilizables (sin :root — vars en tokens)
  * 5. utilities.css  → layer(utilities)  - Helpers, showcase demos y clases utilitarias
@@ -23,31 +23,31 @@
    1. DESIGN TOKENS — layer(tokens)
    Variables CSS fundamentales del sistema
    ========================================================================== */
-@import url('./tokens.css?v=15') layer(tokens);
+@import url('./tokens.css?v=31') layer(tokens);
 
 /* ==========================================================================
    2. TIPOGRAFÍA + RESET — layer(base)
    Universal reset + sistema tipográfico basado en proporciones áureas
    ========================================================================== */
-@import url('./typography.css?v=15') layer(base);
+@import url('./typography.css?v=31') layer(base);
 
 /* ==========================================================================
    3. LAYOUT Y GRIDS — layer(layout)
    Grid system, containers y responsive design
    ========================================================================== */
-@import url('./layout.css?v=15') layer(layout);
+@import url('./layout.css?v=31') layer(layout);
 
 /* ==========================================================================
    4. COMPONENTES — layer(components)
    Botones, cards, navegación y formularios
    ========================================================================== */
-@import url('./components.css?v=15') layer(components);
+@import url('./components.css?v=31') layer(components);
 
 /* ==========================================================================
    5. UTILIDADES — layer(utilities)
    Espaciado, colores, features y showcase
    ========================================================================== */
-@import url('./utilities.css?v=15') layer(utilities);
+@import url('./utilities.css?v=31') layer(utilities);
 
 /**
  * ==========================================================================

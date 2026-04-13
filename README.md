@@ -14,7 +14,7 @@ Sistema de diseño modular. CSS vanilla con custom properties.
 css/
 ├── design-system.css  → importador principal (carga todo en orden)
 ├── tokens.css         → variables núcleo (FUENTE ÚNICA DE VERDAD)
-├── typography.css     → sistema tipográfico 3 tamaños
+├── typography.css     → sistema tipográfico 4 tamaños + display
 ├── layout.css         → grids, containers, responsive
 ├── components.css     → botones, cards, nav, forms, header, footer
 └── utilities.css      → helpers atómicos
@@ -70,11 +70,11 @@ Guía completa: `docs/guia-decisiones.md` § "Proyecto nuevo".
 
 ## Tokens rápidos
 
-**Tipografía (3 tamaños base):** `--text-large`, `--text-medium`, `--text-small`
+**Tipografía (4 base + display):** `--text-display` (hero/editorial), `--text-large`, `--text-medium`, `--text-base` (párrafos), `--text-small` (UI/labels)
 
-**Aliases tipográficos (semánticos):** `--font-size-display` (= large), `--font-size-heading` (= medium), `--font-size-body` (= small)
+**Aliases tipográficos (semánticos):** `--font-size-display` (= display), `--font-size-heading` (= medium), `--font-size-body` (= base)
 
-**Peso:** `--font-weight-normal`, `--font-weight-medium`, `--font-weight-semibold`, `--font-weight-regular` (alias de medium)
+**Peso (5 pesos):** `--font-weight-light` (200, display siempre), `--font-weight-normal` (400), `--font-weight-medium` (500, párrafos), `--font-weight-semibold` (600), `--font-weight-bold` (800)
 
 **Letter spacing:** `--letter-spacing-tight`, `--letter-spacing-normal`, `--letter-spacing-wide`, `--letter-spacing-display` (0.35em, para uppercase display)
 
@@ -82,7 +82,9 @@ Guía completa: `docs/guia-decisiones.md` § "Proyecto nuevo".
 
 **Spacing fluido:** `--gap` (clamp 1.5rem-3.5rem), `--pad` (clamp 1.2rem-2.5rem)
 
-**Colores marca:** `--color-yellow`, `--color-cyan`, `--color-magenta`, `--color-black`, `--color-white`
+**Colores marca:** `--color-yellow`, `--color-brand-a`, `--color-brand-b`, `--color-brand-c`
+
+**Neutros:** `--color-white`, `--color-black`
 
 **Colores UI:** `--accent-primary`, `--accent-secondary`, `--accent-warning`, `--accent-error`, `--accent-info`
 
@@ -116,7 +118,7 @@ Referencia completa de tokens en `css/tokens.css`.
 
 1. Importar `tokens.css` (obligatorio, siempre primero)
 2. Elegir módulos según necesidad
-3. Verificar: solo 3 tamaños de fuente usados
+3. Verificar: solo 4 tamaños base + display especial
 4. Verificar: sin valores hardcodeados (usar tokens)
 5. Verificar: BEM en todas las clases
 6. Test en móvil real

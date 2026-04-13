@@ -6,24 +6,29 @@ Responde a "cuándo usar qué". No es referencia de API — es el manual de crit
 
 ## Tipografía
 
-**¿Cuándo Futura (--font-primary) vs Montserrat (--font-secondary)?**
-Futura: design-system, showcase, proyectos técnicos. Montserrat: sergiofores.es. Cada proyecto elige una como fuente principal y la otra queda fuera. No se mezclan.
+**Montserrat** es la fuente principal del sistema (cargada desde Google Fonts con 5 pesos: 200, 400, 500, 600, 800). La secundaria es un stack de sistema (Helvetica Neue, Avenir Next, Arial) para contextos que requieran contraste tipográfico.
 
-**¿Cuándo --text-large vs --text-medium vs --text-small?**
-large = H1, uno por página, sin excepciones. medium = H2, H3, nav, blockquote. small = todo lo demás. No hay cuarto tamaño — si lo necesitas, el problema es de jerarquía, no de tipografía.
+**¿Cuándo --text-display vs --text-large vs --text-medium vs --text-base vs --text-small?**
+display = hero, portada, contexto editorial dramático — herramienta especial, no tamaño regular. Siempre con peso light (200). large = H1, uno por página. medium = H2, H3, nav, blockquote. base = párrafos de lectura, el tamaño natural del texto corrido. small = UI, labels, captions, texto auxiliar. Los 4 tamaños base son la columna vertebral; display existe para romperla intencionadamente.
 
-**¿Cuándo --font-weight-medium vs --font-weight-semibold?**
-medium (500) para títulos. semibold (600) para énfasis puntual. normal (400) para body. El 95% del texto es normal o medium. Si usas semibold más de tres veces en una página, está mal calibrado.
+**¿Cuándo --font-weight-light (200)?**
+Siempre con --text-display. Display es light por definición. Nunca en texto pequeño.
+
+**¿Cuándo --font-weight-medium (500)?**
+Para párrafos de lectura (`<p>`). El peso por defecto de `<p>` en el DS, con `letter-spacing: 0.01em`.
+
+**¿Cuándo --font-weight-semibold vs --font-weight-bold?**
+semibold (600) para títulos y headings. bold (800) para énfasis fuerte. normal (400) para UI general. medium (500) para párrafos.
 
 **¿Cuándo usar los aliases (--font-size-display, --font-size-heading, --font-size-body)?**
-Son sinónimos exactos de large/medium/small. Úsalos cuando el nombre semántico clarifica la intención — por ejemplo, en un componente que siempre es un titular principal, `--font-size-display` comunica mejor que `--text-large`.
+`--font-size-display` apunta a `--text-display` (hero/editorial). `--font-size-heading` = medium. `--font-size-body` = base. Úsalos cuando el nombre semántico clarifica la intención.
 
 ---
 
 ## Color
 
-**¿Cuándo color de marca (--color-yellow/cyan/magenta) vs acento (--accent-*)?**
-Marca = decoración, fondos, fills sobre fondo oscuro. Nunca como color de texto sobre blanco — no pasan WCAG. Acento = estados UI funcionales (error, success, warning, info).
+**¿Cuándo color de marca (--color-yellow/brand-a/brand-b/brand-c) vs acento (--accent-*)?**
+Marca = decoración, fondos, fills. Nombres genéricos (brand-a/b/c) para poder cambiar los valores sin renombrar variables. Acento = estados UI funcionales (error, success, warning, info).
 
 **¿Cuándo --accent-error vs --accent-error-text?**
 Las versiones `-text` son para texto legible sobre fondo claro (ratio ≥6:1). Las versiones brillantes (sin sufijo) son para fills, iconos grandes o elementos sobre fondo oscuro. Regla: si el color va sobre blanco o gris claro, usa la versión `-text`.
@@ -31,8 +36,8 @@ Las versiones `-text` son para texto legible sobre fondo claro (ratio ≥6:1). L
 **¿Cuándo tokens semánticos (--color-text-primary, --color-surface-*) vs tokens directos?**
 Semánticos el 90% del tiempo — comunican intención y facilitan el theming. Los directos (--color-bg, --color-fg, --color-dim) son atajos de los semánticos más frecuentes, válidos para uso rápido en componentes simples.
 
-**¿Cuándo --brand-yellow vs --color-yellow?**
-Son el mismo valor. Código nuevo: usar siempre `--brand-*` — el prefijo señala explícitamente que es uso decorativo de marca. `--color-yellow` se mantiene por compatibilidad con código existente, no se elimina, pero no se propaga.
+**¿Cuándo --brand-* vs --color-*?**
+Son el mismo valor. Código nuevo: usar `--brand-*` (yellow, a, b, c) — el prefijo señala uso decorativo. Los nombres legacy (--color-cyan, --color-magenta, --color-electric) se mantienen como aliases por compatibilidad.
 
 ---
 
@@ -150,8 +155,8 @@ La escala es de elevación, no de énfasis. No usar `xl` para destacar algo — 
 **Patrón:** importar todo → sobreescribir lo mínimo. El `:root` del proyecto declara **solo excepciones**, no redefine lo que ya existe.
 
 **Lo que viene gratis** al importar `tokens.css`:
-- Escala tipográfica (3 tamaños), familias, pesos, line-heights
-- Colores de marca (CMY), grises (50-900), acentos (+ text-safe)
+- Escala tipográfica (4 tamaños + display), familias, pesos, line-heights
+- Colores de marca (yellow + brand-a/b/c), neutros (blanco, negro, grises 50-900), acentos (+ text-safe)
 - Escala de espaciado áurea (--space-1..24), spacing fluido (--gap, --pad)
 - Offsets para respiración asimétrica (--offset-sm/md/lg/xl)
 - Shadows, transitions, border-radius, breakpoints, media tokens
@@ -170,7 +175,7 @@ La escala es de elevación, no de énfasis. No usar `xl` para destacar algo — 
 
 ## Reglas duras
 
-- Si aparece un 4º tamaño de fuente: el problema es de jerarquía, no de tipografía. Resolver la jerarquía.
+- 4 tamaños base (large/medium/base/small) + display especial. Si necesitas un 6º tamaño, el problema es de jerarquía.
 - Si necesitas `!important`: la especificidad está mal resuelta. Corregir la especificidad.
 - Si hardcodeas un valor numérico: buscar el token. Si no existe, crearlo en `tokens.css`. No hardcodear.
 - Si un proyecto redefine un token que ya existe en `tokens.css` con el mismo valor: eliminar la redefinición. Si el valor es distinto: documentar por qué en un comentario.

@@ -31,19 +31,19 @@
 }
 
 /* Demos específicos de espaciado */
-.space-1-demo .spacing-visual { width: var(--space-1); background: var(--color-cyan); }
-.space-2-demo .spacing-visual { width: var(--space-2); background: var(--color-cyan); }
-.space-3-demo .spacing-visual { width: var(--space-3); background: var(--color-cyan); }
-.space-4-demo .spacing-visual { width: var(--space-4); background: var(--color-cyan); }
-.space-5-demo .spacing-visual { width: var(--space-5); background: var(--color-cyan); }
-.space-6-demo .spacing-visual { width: var(--space-6); background: var(--color-cyan); }
-.space-8-demo .spacing-visual { width: var(--space-8); background: var(--color-cyan); }
-.space-10-demo .spacing-visual { width: var(--space-10); background: var(--color-cyan); }
-.space-12-demo .spacing-visual { width: var(--space-12); background: var(--color-cyan); }
-.space-16-demo .spacing-visual { width: var(--space-16); background: var(--color-cyan); }
-.space-20-demo .spacing-visual { width: var(--space-20); background: var(--color-cyan); }
-.space-24-demo .spacing-visual { width: var(--space-24); background: var(--color-cyan); }
-.space-2xl-demo .spacing-visual { width: var(--space-2xl); background: var(--color-cyan); }
+.space-1-demo .spacing-visual { width: var(--space-1); background: var(--color-brand-a); }
+.space-2-demo .spacing-visual { width: var(--space-2); background: var(--color-brand-a); }
+.space-3-demo .spacing-visual { width: var(--space-3); background: var(--color-brand-a); }
+.space-4-demo .spacing-visual { width: var(--space-4); background: var(--color-brand-a); }
+.space-5-demo .spacing-visual { width: var(--space-5); background: var(--color-brand-a); }
+.space-6-demo .spacing-visual { width: var(--space-6); background: var(--color-brand-a); }
+.space-8-demo .spacing-visual { width: var(--space-8); background: var(--color-brand-a); }
+.space-10-demo .spacing-visual { width: var(--space-10); background: var(--color-brand-a); }
+.space-12-demo .spacing-visual { width: var(--space-12); background: var(--color-brand-a); }
+.space-16-demo .spacing-visual { width: var(--space-16); background: var(--color-brand-a); }
+.space-20-demo .spacing-visual { width: var(--space-20); background: var(--color-brand-a); }
+.space-24-demo .spacing-visual { width: var(--space-24); background: var(--color-brand-a); }
+.space-2xl-demo .spacing-visual { width: var(--space-2xl); background: var(--color-brand-a); }
 
 /* Espaciado Específico */
 .space-60px-demo .spacing-visual { width: var(--space-card-padding); background: var(--color-yellow); }
@@ -146,7 +146,7 @@
 
 .grid-item-demo {
   padding: var(--space-4);
-  background: var(--color-magenta);
+  background: var(--color-brand-b);
   color: var(--color-white);
   text-align: center;
 }
@@ -197,3 +197,169 @@
 
 .mb0 { margin-bottom: 0; }
 .mb1 { margin-bottom: var(--space-3); }
+.mt6 { margin-top: var(--space-6); }
+
+/* ==========================================================================
+   DEMO CLASSES — usadas exclusivamente en index.html y showcase.html
+   para mostrar los tokens del sistema sin inline styles.
+   ========================================================================== */
+
+/* --- Secciones con fondo alternativo --- */
+.section--alt { background-color: var(--color-surface-secondary); }
+
+/* --- Tipografía demos — 4 tamaños + display --- */
+.demo-text-large  { font-size: var(--text-large); }
+.demo-text-medium { font-size: var(--text-medium); }
+.demo-text-small  { font-size: var(--text-small); }
+
+/* --- Font weight demos --- */
+.demo-weight-light    { font-weight: var(--font-weight-light); }
+.demo-weight-medium   { font-weight: var(--font-weight-medium); }
+.demo-weight-normal   { font-weight: var(--font-weight-normal); }
+.demo-weight-semibold { font-weight: var(--font-weight-semibold); }
+.demo-weight-bold     { font-weight: var(--font-weight-bold); }
+
+/* --- Heading reset para demos (quitar margin de heading elements) --- */
+.demo-heading { margin: 0; }
+
+/* --- Line height demos — line-height + font-size medium para contraste visible --- */
+.demo-lh-tight   { font-size: var(--text-medium); line-height: var(--line-height-tight); margin-top: var(--space-2); }
+.demo-lh-normal  { font-size: var(--text-medium); line-height: var(--line-height-normal); margin-top: var(--space-2); }
+.demo-lh-relaxed { font-size: var(--text-medium); line-height: var(--line-height-relaxed); margin-top: var(--space-2); }
+
+/* --- Demo block — caja con fondo gris para demos tipográficos --- */
+.demo-block { background: var(--color-gray-50); padding: var(--space-4); }
+
+/* --- Line height grid — 3 columnas en desktop, colapsa en viewports estrechos --- */
+.demo-lh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  min-width: 100%;
+}
+
+/* --- Color swatches (paleta de colores) --- */
+.swatch--yellow   { background: var(--color-yellow);           color: var(--color-black); }
+.swatch--brand-a     { background: var(--color-brand-a);             color: var(--color-black); }
+.swatch--brand-b  { background: var(--color-brand-b);          color: var(--color-white); }
+.swatch--black    { background: var(--color-black);            color: var(--color-white); }
+.swatch--white    { background: var(--color-white);            color: var(--color-black); }
+.swatch--gray-700 { background: var(--color-gray-700);         color: var(--color-white); }
+.swatch--gray-500 { background: var(--color-gray-500);         color: var(--color-white); }
+.swatch--gray-400 { background: var(--color-gray-400);         color: var(--color-white); }
+.swatch--gray-300 { background: var(--color-gray-300);         color: var(--color-black); }
+.swatch--gray-200 { background: var(--color-gray-200);         color: var(--color-black); }
+.swatch--brand-c { background: var(--color-electric);         color: var(--color-white); }
+.swatch--primary  { background: var(--color-accent-primary);   color: var(--color-white); }
+.swatch--secondary{ background: var(--color-accent-secondary); color: var(--color-white); }
+.swatch--warning  { background: var(--color-accent-warning);   color: var(--color-black); }
+.swatch--error    { background: var(--color-accent-error);     color: var(--color-white); }
+.swatch--info     { background: var(--color-accent-info);      color: var(--color-white); }
+
+/* --- Grid demo — sección del grid system con bordes de colores --- */
+.demo-grid-container {
+  border: var(--border-width-thick) dashed var(--color-brand-b);
+  background: color-mix(in srgb, var(--color-brand-b) 5%, transparent);
+}
+.demo-grid-header {
+  border: var(--border-width-medium) solid var(--color-black);
+  background: color-mix(in srgb, var(--color-black) 5%, transparent);
+  padding: var(--space-xl);
+}
+.demo-grid-item {
+  border: var(--border-width-medium) solid var(--color-brand-a);
+  background: color-mix(in srgb, var(--color-brand-a) 5%, transparent);
+  padding: var(--space-xl);
+}
+
+/* --- Button showcase layouts --- */
+.demo-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+.demo-btn-flex {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* --- Form layouts --- */
+.demo-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-4);
+}
+.demo-form-actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* --- Card con fondo gris (último elemento del grid) --- */
+.card--gray-bg { background-color: var(--color-gray-100); }
+
+/* --- Dropdown demo container --- */
+.demo-dropdown-area { min-height: var(--space-20); }
+
+/* --- Shadow cards en index (sección profundidad) --- */
+.demo-shadow-card {
+  background: var(--color-surface-primary);
+  padding: var(--space-6);
+  text-align: center;
+}
+.demo-shadow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-4);
+}
+
+/* --- Display text (tamaño especial para heros y contextos editoriales) --- */
+.demo-display {
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-tight);
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary);
+}
+
+.demo-display-text {
+  font-size: var(--text-medium);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* --- Back-to-top demo area --- */
+.demo-btt-area {
+  position: relative;
+  background: var(--color-gray-100);
+  padding: var(--space-8);
+  min-height: var(--space-24);
+}
+.demo-btt-positioned {
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+}
+
+/* --- Tag de elemento HTML (etiqueta inline en demos tipográficos) --- */
+.demo-tag {
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+/* --- SVG rotation utility (para flechas) --- */
+.icon--rotate-90 { transform: rotate(-90deg); }
+
+/* --- Text center utility --- */
+.text--center { text-align: center; }

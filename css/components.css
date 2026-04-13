@@ -35,8 +35,8 @@
 }
 
 .btn--primary {
-  background-color: var(--color-cyan);
-  border-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
+  border-color: var(--color-brand-a);
   color: var(--color-black);
 }
 
@@ -72,7 +72,7 @@
 }
 
 .btn:focus {
-  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline: var(--border-width-medium) solid var(--color-brand-a);
   outline-offset: var(--border-width-medium);
 }
 
@@ -85,8 +85,8 @@
 
 /* Botón Back to Top - Para showcase en grid de botones */
 .btn--back-to-top {
-  background-color: var(--color-cyan);
-  border-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
+  border-color: var(--color-brand-a);
   color: var(--color-black);
   width: var(--space-12);
   height: var(--space-12);
@@ -105,8 +105,8 @@
 
 /* Botón Circular - Nueva variante con border-radius 50% */
 .btn--circular {
-  background-color: var(--color-magenta);
-  border-color: var(--color-magenta);
+  background-color: var(--color-brand-b);
+  border-color: var(--color-brand-b);
   color: var(--color-white);
   width: var(--space-12);
   height: var(--space-12);
@@ -129,15 +129,25 @@
   max-width: 100%;
 }
 
+.btn--fixed-sm {
+  width: 8rem;
+  max-width: 100%;
+}
+
+.btn--fixed-lg {
+  width: 16rem;
+  max-width: 100%;
+}
+
 /* Botones CTA Hero — mayor presencia */
 .btn--cta-hero {
-  background-color: var(--color-cyan);
-  border-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
+  border-color: var(--color-brand-a);
   color: var(--color-black);
   
   /* Doble tamaño: 2×padding, φ×font-size = consonancia matemática */
   padding: calc(var(--space-2) * 2) calc(var(--space-4) * 2); /* 2× el padding base */
-  font-size: var(--text-medium); /* φ × text-small = proporción áurea */
+  font-size: var(--text-base);
   font-weight: var(--font-weight-semibold); /* Mayor peso para más presencia */
   letter-spacing: var(--letter-spacing-wide); /* Mejor legibilidad en grande */
 }
@@ -170,7 +180,7 @@
 }
 
 .card--warning {
-  border-left: var(--border-width-thick) solid var(--color-magenta);
+  border-left: var(--border-width-thick) solid var(--color-brand-b);
 }
 
 .card-master {
@@ -428,8 +438,8 @@
 }
 
 .pageheader--accent {
-  background-color: var(--color-cyan);
-  border-bottom-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
+  border-bottom-color: var(--color-brand-a);
   color: var(--color-black);
 }
 
@@ -502,7 +512,7 @@
   text-decoration: none;
   color: var(--color-text-secondary);
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   transition: color var(--duration-base) var(--ease-out);
   white-space: nowrap;
@@ -540,7 +550,7 @@
 }
 
 .menu__toggle:focus {
-  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline: var(--border-width-medium) solid var(--color-brand-a);
   outline-offset: var(--border-width-medium);
 }
 
@@ -860,7 +870,7 @@
   text-decoration: none;
   color: var(--color-text-secondary);
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   transition: color var(--duration-base) var(--ease-out);
 }
@@ -917,7 +927,7 @@
 
 .logo__text {
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
   line-height: 1; /* Altura de línea consistente para alineamiento */
   /* margin-left removido - el gap del contenedor ya maneja el espaciado */
@@ -990,13 +1000,13 @@
 }
 
 .hero-title-master {
-  font-size: var(--text-large);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-light);
   line-height: 0.9;
   color: var(--color-text-primary);
   margin-top: 0;
   margin-bottom: var(--space-xl);
-  letter-spacing: -0.02em; /* Tracking negativo para tamaños grandes */
+  letter-spacing: 0.05em; /* Display light necesita aire entre caracteres */
   text-align: center;
 }
 
@@ -1009,7 +1019,7 @@
 
 .hero-subtitle-master {
   font-size: var(--text-medium);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-normal);
   line-height: var(--line-height-tight);
   color: var(--color-text-secondary);
   margin-top: 0;
@@ -1043,7 +1053,7 @@
   font-weight: var(--font-weight-bold);
   line-height: 1.0;
   letter-spacing: -0.01em;
-  text-align: center;
+  text-align: left;
   color: var(--color-text-primary);
   margin-bottom: var(--space-l);
 }
@@ -1081,7 +1091,7 @@
 
 .form__label {
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin-bottom: 0;
 }
@@ -1179,8 +1189,8 @@
 }
 
 .form__checkbox input[type="checkbox"]:checked {
-  background-color: var(--color-cyan);
-  border-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
+  border-color: var(--color-brand-a);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpolyline points='4 12 10 18 20 6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
@@ -1188,9 +1198,9 @@
 }
 
 .form__radio input[type="radio"]:checked {
-  border-color: var(--color-cyan);
+  border-color: var(--color-brand-a);
   background-color: var(--color-surface-primary);
-  box-shadow: inset 0 0 0 3px var(--color-cyan);
+  box-shadow: inset 0 0 0 3px var(--color-brand-a);
 }
 
 .form__checkbox input:focus,
@@ -1209,7 +1219,7 @@
 
 .form__fieldset legend {
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin-bottom: var(--space-3);
 }
@@ -1238,7 +1248,7 @@
   border: none;
   color: var(--color-text-secondary);
   font-size: var(--text-medium);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   font-family: var(--font-primary);
   letter-spacing: var(--letter-spacing-normal);
   cursor: pointer;
@@ -1452,7 +1462,7 @@
 }
 
 .footer__link:hover {
-  color: var(--color-cyan);
+  color: var(--color-brand-a);
 }
 
 .footer__social {
@@ -1476,7 +1486,7 @@
 }
 
 .footer__social-link:hover {
-  background-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
   color: var(--color-black);
   transform: translateY(-2px);
 }
@@ -1536,7 +1546,7 @@
 }
 
 .footer--light .footer__link:hover {
-  color: var(--color-cyan);
+  color: var(--color-brand-a);
 }
 
 .footer--light .footer__social-link {
@@ -1551,9 +1561,9 @@
 
 /* Footer Accent Variant */
 .footer--accent {
-  background-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
   color: var(--color-black);
-  border-top-color: var(--color-cyan);
+  border-top-color: var(--color-brand-a);
 }
 
 .footer--accent .footer__brand-title {
@@ -1611,9 +1621,9 @@
   position: fixed;
   bottom: var(--space-6);
   right: var(--space-6);
-  background-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
   color: var(--color-black);
-  border: var(--border-width-base) solid var(--color-cyan);
+  border: var(--border-width-base) solid var(--color-brand-a);
   border-radius: 50%;
   width: var(--space-12);
   height: var(--space-12);
@@ -1626,7 +1636,7 @@
   transition: all var(--duration-fast) var(--ease-out);
   z-index: 999;
   font-size: var(--text-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
 }
 
 .back-to-top--visible {
@@ -1642,7 +1652,7 @@
 }
 
 .back-to-top:focus {
-  outline: var(--border-width-medium) solid var(--color-cyan);
+  outline: var(--border-width-medium) solid var(--color-brand-a);
   outline-offset: var(--border-width-medium);
 }
 
@@ -1670,7 +1680,7 @@ textarea:focus,
   width: var(--space-8);
   height: var(--space-8);
   margin: 0 auto var(--space-2) auto;
-  background-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
   color: var(--color-black);
 }
 
@@ -1727,13 +1737,13 @@ textarea:focus,
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-wide);
-  color: var(--color-cyan);
+  color: var(--color-brand-c);
   margin-bottom: var(--space-1);
 }
 
 .features__card-title {
   font-size: var(--text-medium);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin-top: 0;
   margin-bottom: var(--space-2);
@@ -1841,7 +1851,7 @@ textarea:focus,
 
 /* Features Card Variation 4: Color background, no image */
 .features__card--color-bg {
-  background-color: var(--color-cyan);
+  background-color: var(--color-brand-a);
   color: var(--color-black);
   border: none;
   min-height: var(--space-card-image);
@@ -1965,7 +1975,7 @@ textarea:focus,
 }
 
 .features__card--clickable .features__card-category {
-  color: var(--color-cyan);
+  color: var(--color-brand-a);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
   font-weight: var(--font-weight-bold);
 }
@@ -2119,7 +2129,8 @@ textarea:focus,
 .notification h4,
 .notification h5,
 .notification h6 {
-  font-size: var(--text-medium);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-bold);
   color: inherit;
   margin-top: 0;
   margin-bottom: var(--space-2);
@@ -2148,7 +2159,7 @@ textarea:focus,
 
 .section__title {
   font-size: var(--text-large);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin-top: 0;
   margin-bottom: var(--space-6);
@@ -2265,7 +2276,7 @@ a {
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: 100%;
+  aspect-ratio: var(--aspect-ratio-landscape);
 }
 
 .c-slider__track {
@@ -2396,14 +2407,15 @@ a {
   font-size: var(--text-small);
   background: none;
   padding: 0;
+  border: none;
   color: inherit;
 }
 
 /* Syntax highlighting — CSS puro, sin JS */
 
-.c-code__keyword  { color: var(--color-magenta); }
+.c-code__keyword  { color: var(--color-brand-b); }
 .c-code__string   { color: var(--color-yellow); }
 .c-code__comment  { color: var(--color-gray-500); font-style: italic; }
-.c-code__property { color: var(--color-cyan); }
+.c-code__property { color: var(--color-brand-a); }
 .c-code__value    { color: var(--accent-secondary); }
 .c-code__tag      { color: var(--accent-error); }

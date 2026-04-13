@@ -16,9 +16,9 @@
  *
  * Organización del archivo (en este orden):
  *
- *   1. Tipografía      — familia, tamaños (3), pesos, spacing
- *   2. Color de marca  — CMY puros, firma cromática
- *   3. Color gris      — escala 50..900
+ *   1. Tipografía      — familia, tamaños (4+display), pesos, spacing
+ *   2. Color de marca  — CMYB puros, firma cromática
+ *   3. Neutros         — blanco, negro, escala de grises 50..900
  *   4. Color de acento — funcionales (error, info, warning, success)
  *   5. Color semántico — aliases orientados a uso (text, surface)
  *   6. Espaciado       — escala áurea --space-1..24
@@ -40,26 +40,33 @@
   /* ============================================================
      1. TIPOGRAFÍA
      ============================================================
-     Regla dura: solo 3 tamaños en todo el sistema.
-     H1 usa large, H2-H3/nav/blockquote usan medium, todo lo demás small.
-     Los tres usan clamp() con ratio áureo ~1.618 → escalan fluidamente
-     entre móvil y desktop sin media queries.
+     4 tamaños base + 1 display especial.
+     H1 usa large, H2-H3/nav/blockquote usan medium, párrafos usan base,
+     UI/labels/auxiliar usan small. Display es el tamaño dramático para
+     heros y contextos editoriales — herramienta especial, no tamaño regular.
+     Los cinco usan clamp() → escalan fluidamente sin media queries.
   */
-  --font-primary: 'Futura', 'Avenir Next', 'Helvetica Neue', sans-serif;
-  --font-secondary: 'Montserrat', sans-serif;
+  --font-primary: 'Montserrat', sans-serif;
+  --font-secondary: 'Helvetica Neue', 'Avenir Next', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-  
-  /* 3 TAMAÑOS ÚNICOS — ratio ~1.618 */
+
+  /* 4 TAMAÑOS BASE — progresión áurea (÷φ entre cada paso) */
   --text-large: clamp(2.618rem, calc(2.4rem + 1.09vw), 3.236rem);   /* H1 */
   --text-medium: clamp(1.618rem, calc(1.5rem + 0.59vw), 1.927rem);  /* H2-H3, nav, blockquote */
-  --text-small: clamp(0.875rem, calc(0.85rem + 0.3vw), 1.05rem);    /* Todo lo demás */
+  --text-base: clamp(1.1rem, calc(1rem + 0.4vw), 1.35rem);          /* Párrafos, texto de lectura */
+  --text-small: clamp(0.875rem, calc(0.85rem + 0.3vw), 1.05rem);    /* UI, labels, texto auxiliar */
+
+  /* DISPLAY — tamaño especial para heros y contextos editoriales */
+  --text-display: clamp(2.5rem, 7.5vw, 6.5rem);                     /* ~40px → ~104px */
   
-  /* Font Weights */
-  --font-weight-light: 300;
+  /* Font Weights — 5 pesos con contraste real
+     REGLA: light (200) siempre con text-display — display es light por definición.
+     medium (500) para párrafos. normal (400) para UI general. */
+  --font-weight-light: 200;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
+  --font-weight-bold: 800;
   
   /* Letter Spacing & Line Heights */
   --letter-spacing-tight: -0.02em;
@@ -70,35 +77,37 @@
   --line-height-relaxed: 1.8;
 
   /* ============================================================
-     2. COLOR DE MARCA — CMY puros + negro/blanco
+     2. COLOR DE MARCA — 4 colores
      ============================================================
-     Firma cromática del sistema. NO usar como texto pequeño sobre
-     fondo claro — fallan WCAG AA catastróficamente:
-       · yellow  sobre blanco: 1.07:1 (necesario 4.5:1) ❌
-       · cyan    sobre blanco: 1.25:1 ❌
-       · magenta sobre blanco: 3.14:1 ❌ (solo pasa como texto grande)
-     Uso permitido: fondos, fills, gestos decorativos, texto SOBRE FONDO OSCURO.
-     En Fase 2 se propondrá renombrar a --brand-* para que el nombre
-     prevenga el mal uso. Ver audit-accessibility-2026-04-07.md.
+     Firma cromática del sistema. Nombres genéricos (brand-a/b/c)
+     para que el valor pueda cambiar sin renombrar variables.
+     Uso: fondos, fills, gestos decorativos, marca.
   */
-  --color-yellow: #FFFF00;   /* Amarillo puro — solo decoración/fondos */
-  --color-cyan: #00FFFF;     /* Cyan puro — solo decoración/fondos */
-  --color-magenta: #FF00FF;  /* Magenta puro — solo decoración/fondos */
-  --color-black: #000000;    /* Negro puro */
-  --color-white: #FFFFFF;    /* Blanco puro */
+  --color-yellow: #FFFF00;     /* Amarillo puro */
+  --color-brand-a: #ffd2b1;    /* Valor intercambiable */
+  --color-brand-b: #71593c;    /* Valor intercambiable */
+  --color-brand-c: hsl(25 100% 43%);  /* Valor intercambiable */
 
-  /* Alias --brand-* — mismo valor, nombre que señala USO (decoración)
-     Código nuevo: usar --brand-yellow en vez de --color-yellow.
-     Los --color-* se mantienen por compatibilidad hacia atrás.
-     Estos alias existen para que, cuando leas el código, el nombre
-     te recuerde que NO son tokens de texto — son de marca/decoración. */
-  --brand-yellow:  var(--color-yellow);
-  --brand-cyan:    var(--color-cyan);
-  --brand-magenta: var(--color-magenta);
+  /* Alias --brand-* — atajos */
+  --brand-yellow: var(--color-yellow);
+  --brand-a:      var(--color-brand-a);
+  --brand-b:      var(--color-brand-b);
+  --brand-c:      var(--color-brand-c);
+
+  /* Legacy — mantiene compatibilidad con código que usaba los nombres anteriores */
+  --color-cyan:     var(--color-brand-a);
+  --color-magenta:  var(--color-brand-b);
+  --color-electric: var(--color-brand-c);
+  --brand-cyan:     var(--color-brand-a);
+  --brand-magenta:  var(--color-brand-b);
+  --brand-electric: var(--color-brand-c);
 
   /* ============================================================
-     3. COLOR GRIS — escala 50..900
+     3. NEUTROS — blanco, negro, escala de grises
      ============================================================ */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
   --color-gray-50: #fafafa;
   --color-gray-100: #f5f5f5;
   --color-gray-200: #e5e5e5;
@@ -267,9 +276,9 @@
   --letter-spacing-caps: 0.1em;    /* uppercase en nav/logo — entre wide y display */
 
   /* ── Aliases tipográficos (semánticos) ──────── */
-  --font-size-display: var(--text-large);
+  --font-size-display: var(--text-display);
   --font-size-heading: var(--text-medium);
-  --font-size-body: var(--text-small);
+  --font-size-body: var(--text-base);
 
   /* ── Alias de peso (regular = normal = 400) ── */
   --font-weight-regular: var(--font-weight-normal);

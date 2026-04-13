@@ -58,7 +58,7 @@
     min-width: 100% ;
   }
   
-  /* Tipografía compacta — usa --text-small (3 tamaños únicos) */
+  /* Tipografía compacta — usa --text-small (4 tamaños base + display) */
   .sub-grid > div,
   .sub-grid > div strong {
     font-size: var(--text-small) ;
@@ -590,6 +590,19 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
   min-height: var(--space-8);              /* Altura mínima proporcional */
 }
 
+/* Stack vertical — ocupa fila completa del grid-flex padre */
+.grid-flex > .sub-grid--stack {
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  flex-basis: 100%;
+  min-width: 100%;
+}
+
+.sub-grid--stack > div {
+  align-items: flex-start;
+  text-align: left;
+}
+
 /* Sub-grid normalizado para paletas de colores */
 .sub-grid--color-palette {
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Auto-fit responsive con mínimo 120px */
@@ -621,7 +634,7 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
 
 /* Sistema Nuclear - Tamaños diferenciados */
 .typography-group:nth-of-type(1) .sub-grid > div:nth-child(1) strong { font-size: var(--text-large); font-weight: var(--font-weight-bold); }   /* Large */
-.typography-group:nth-of-type(1) .sub-grid > div:nth-child(2) strong { font-size: var(--text-medium); font-weight: var(--font-weight-medium); } /* Medium */
+.typography-group:nth-of-type(1) .sub-grid > div:nth-child(2) strong { font-size: var(--text-medium); font-weight: var(--font-weight-semibold); } /* Medium */
 .typography-group:nth-of-type(1) .sub-grid > div:nth-child(3) strong { font-size: var(--text-small); font-weight: var(--font-weight-normal); }  /* Small */
 .typography-group:nth-of-type(1) .sub-grid > div:nth-child(4) strong { font-family: var(--font-mono); font-size: var(--text-small); }           /* Mono */
 
@@ -629,16 +642,16 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
 .typography-group:nth-of-type(2) .sub-grid > div:nth-child(1) strong { font-size: var(--text-large); font-weight: var(--font-weight-bold); }    /* H1 */
 .typography-group:nth-of-type(2) .sub-grid > div:nth-child(2) strong { font-size: var(--text-medium); font-weight: var(--font-weight-bold); }   /* H2 */
 .typography-group:nth-of-type(2) .sub-grid > div:nth-child(3) strong { font-size: var(--text-small); font-weight: var(--font-weight-semibold); }/* H3 */
-.typography-group:nth-of-type(2) .sub-grid > div:nth-child(4) strong { font-size: var(--text-small); font-weight: var(--font-weight-medium); }   /* H4 */
-.typography-group:nth-of-type(2) .sub-grid > div:nth-child(5) strong { font-size: var(--text-small); font-weight: var(--font-weight-medium); }   /* H5 */
+.typography-group:nth-of-type(2) .sub-grid > div:nth-child(4) strong { font-size: var(--text-small); font-weight: var(--font-weight-semibold); }   /* H4 */
+.typography-group:nth-of-type(2) .sub-grid > div:nth-child(5) strong { font-size: var(--text-small); font-weight: var(--font-weight-semibold); }   /* H5 */
 .typography-group:nth-of-type(2) .sub-grid > div:nth-child(6) strong { font-size: var(--text-small); font-weight: var(--font-weight-normal); }   /* H6 */
 
-/* Font Weights - Pesos diferenciados */
-.typography-group:nth-of-type(3) .sub-grid > div:nth-child(1) strong { font-weight: var(--font-weight-light); }    /* Light */
-.typography-group:nth-of-type(3) .sub-grid > div:nth-child(2) strong { font-weight: var(--font-weight-normal); }   /* Normal */
-.typography-group:nth-of-type(3) .sub-grid > div:nth-child(3) strong { font-weight: var(--font-weight-medium); }   /* Medium */
-.typography-group:nth-of-type(3) .sub-grid > div:nth-child(4) strong { font-weight: var(--font-weight-semibold); } /* Semibold */
-.typography-group:nth-of-type(3) .sub-grid > div:nth-child(5) strong { font-weight: var(--font-weight-bold); }     /* Bold */
+/* Font Weights — 5 pesos */
+.typography-group:nth-of-type(3) .sub-grid > div:nth-child(1) strong { font-weight: var(--font-weight-light); }    /* Ultra light 200 */
+.typography-group:nth-of-type(3) .sub-grid > div:nth-child(2) strong { font-weight: var(--font-weight-medium); }    /* Medium 500 */
+.typography-group:nth-of-type(3) .sub-grid > div:nth-child(3) strong { font-weight: var(--font-weight-normal); }   /* Regular 400 */
+.typography-group:nth-of-type(3) .sub-grid > div:nth-child(4) strong { font-weight: var(--font-weight-semibold); } /* Semibold 600 */
+.typography-group:nth-of-type(3) .sub-grid > div:nth-child(5) strong { font-weight: var(--font-weight-bold); }     /* Bold 800 */
 
 /* Espaciado y Ritmo - Letter spacing y line height diferenciados */
 .typography-group:nth-of-type(4) .sub-grid > div:nth-child(1) strong { letter-spacing: var(--letter-spacing-tight); }    /* Tight = -0.02em */
@@ -673,7 +686,7 @@ hr.separator--wide { margin-top: var(--space-2xl);  /* φ³ = 4.236rem - separac
   }
   
   .sub-grid > div .text-xs {
-    font-size: var(--text-small);           /* 3 tamaños únicos — sin excepciones */
+    font-size: var(--text-small);           /* 4 tamaños base + display especial */
   }
   
   /* Reset específico para elementos con font-size inline o tipografía específica */

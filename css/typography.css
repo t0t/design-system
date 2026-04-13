@@ -1,9 +1,9 @@
 /**
- * TIPOGRAFÍA - SISTEMA 3 TAMAÑOS SERGIO FORÉS
+ * TIPOGRAFÍA - SISTEMA 4 TAMAÑOS SERGIO FORÉS
  * Sistema de Diseño Sergio Forés
  * 
  * Tipografía basada en proporciones áureas:
- * - Sistema 3 tamaños únicamente (CLAUDE.md)
+ * - 4 tamaños base + display especial (CLAUDE.md)
  * - Elementos HTML base
  * - Clases utilitarias tipográficas
  */
@@ -50,15 +50,20 @@ body {
   padding: 0;
 }
 
+::selection {
+  background: var(--color-brand-a);
+  color: var(--color-text-primary);
+}
+
 /* ==========================================================================
-   ELEMENTOS HTML BASE - SISTEMA 3 TAMAÑOS
+   ELEMENTOS HTML BASE - SISTEMA 4 TAMAÑOS
    ========================================================================== */
 
 h1 {
   font-family: var(--font-primary);
   color: var(--color-text-primary);
   font-size: var(--text-large);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   margin-top: 0;
   margin-bottom: var(--space-6);
@@ -69,7 +74,7 @@ h2, h3 {
   font-family: var(--font-primary);
   color: var(--color-text-primary);
   font-size: var(--text-medium);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   margin-top: 0;
   margin-bottom: var(--space-4);
@@ -93,8 +98,10 @@ h4, h5, h6 {
 }
 
 p {
-  font-size: var(--text-small);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-relaxed);
+  letter-spacing: 0.01em;
   color: var(--color-text-secondary);
   margin-top: 0;
   margin-bottom: var(--space-4);
@@ -127,6 +134,43 @@ blockquote footer {
   font-size: var(--text-small);
   color: var(--color-text-muted);
   margin-top: var(--space-2);
+}
+
+/* ==========================================================================
+   ELEMENTOS INLINE — code, mark, kbd, small, abbr
+   ========================================================================== */
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-surface-secondary);
+  border: var(--border-width-base) solid var(--color-gray-200);
+}
+
+mark {
+  background-color: color-mix(in srgb, var(--color-yellow) 30%, var(--color-surface-primary));
+  padding: var(--space-1) var(--space-2);
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-gray-100);
+  border: var(--border-width-base) solid var(--color-gray-300);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+small {
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+abbr[title] {
+  text-decoration: underline dotted var(--color-text-muted);
+  cursor: help;
 }
 
 /* ==========================================================================
@@ -179,7 +223,7 @@ blockquote footer {
   font-size: var(--text-small);
   background-color: var(--color-surface-tertiary);
   padding: var(--space-2) var(--space-3);
-  border-left: var(--border-width-medium) solid var(--color-cyan);
+  border-left: var(--border-width-medium) solid var(--color-brand-a);
   border-radius: 0; /* Geometría limpia */
 }
 
@@ -189,13 +233,15 @@ blockquote footer {
 
 
 .text-large-demo { font-size: var(--text-large); font-weight: var(--font-weight-bold); }
-.text-medium-demo { font-size: var(--text-medium); font-weight: var(--font-weight-medium); }
+.text-medium-demo { font-size: var(--text-medium); font-weight: var(--font-weight-semibold); }
 .text-small-demo { font-size: var(--text-small); font-weight: var(--font-weight-normal); }
 .text-mono-demo { font-family: var(--font-mono); font-size: var(--text-medium); }
 
+.demo-small { font-size: var(--text-small); font-weight: var(--font-weight-normal); }
+
 .font-weight-light-demo { font-weight: var(--font-weight-light); }
-.font-weight-normal-demo { font-weight: var(--font-weight-normal); }
 .font-weight-medium-demo { font-weight: var(--font-weight-medium); }
+.font-weight-normal-demo { font-weight: var(--font-weight-normal); }
 .font-weight-semibold-demo { font-weight: var(--font-weight-semibold); }
 .font-weight-bold-demo { font-weight: var(--font-weight-bold); }
 

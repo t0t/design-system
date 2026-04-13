@@ -10,10 +10,15 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/x-icon" href="assets/favicon.svg">
 
-    <!-- Sistema de Diseño — Arquitectura Modular con @layer -->
-    <link rel="stylesheet" href="css/design-system.css?v=15">
+    <!-- Google Fonts — Montserrat 5 pesos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;800&display=swap" rel="stylesheet">
 
-    <!-- JavaScript - Navegación inteligente CLAUDE.md compliant -->
+    <!-- Sistema de Diseño — Arquitectura Modular con @layer -->
+    <link rel="stylesheet" href="css/design-system.css?v=31">
+
+    <!-- Navegación + interacciones -->
     <script src="js/claude-navigation.js" defer></script>
     <script src="js/dropdown-component.js" defer></script>
     <script src="js/pageheader-scroll.js" defer></script>
@@ -55,7 +60,7 @@
 </head>
 
 <body>
-    <!-- PageHeader BEM - Demo viviente del sistema -->
+    <!-- PageHeader -->
     <header class="pageheader pageheader--sticky pageheader--dynamic">
         <div class="pageheader__container">
             <a href="#hero" class="pageheader__logo pageheader__logo--custom">
@@ -72,7 +77,7 @@
                         </svg>
                     </button>
                     <ul class="menu__list" id="main-nav-list">
-                        <!-- Fundamentos Dropdown - Ejemplo menu__item--dropdown -->
+                        <!-- Fundamentos -->
                         <li class="menu__item menu__item--dropdown">
                             <a href="#fundamentos" class="menu__link">
                                 FUNDAMENTOS
@@ -90,7 +95,7 @@
                             </ul>
                         </li>
 
-                        <!-- Layout & Grid Dropdown -->
+                        <!-- Layout -->
                         <li class="menu__item menu__item--dropdown">
                             <a href="#layout" class="menu__link">
                                 LAYOUT
@@ -102,7 +107,7 @@
                             </ul>
                         </li>
 
-                        <!-- Componentes Dropdown -->
+                        <!-- Componentes -->
                         <li class="menu__item menu__item--dropdown">
                             <a href="#componentes" class="menu__link">
                                 COMPONENTES
@@ -112,13 +117,16 @@
                                     <a href="#componentes" class="menu__link">Formulario</a>
                                 </li>
                                 <li class="menu__item">
-                                    <a href="#features" class="menu__link">Features</a>
+                                    <a href="#features" class="menu__link">Cards</a>
                                 </li>
                                 <li class="menu__item">
                                     <a href="#codigo" class="menu__link">Código</a>
                                 </li>
                                 <li class="menu__item">
                                     <a href="#interactivos" class="menu__link">Interactivos</a>
+                                </li>
+                                <li class="menu__item">
+                                    <a href="#slider" class="menu__link">Slider</a>
                                 </li>
                             </ul>
                         </li>
@@ -129,7 +137,7 @@
     </header>
 
     <main>
-        <!-- Hero Section - .hero-master con fullscreen overlap -->
+        <!-- Hero -->
         <section class="hero-master hero-master--fullscreen hero-master--image"
             style="background-image: url('assets/images/geometric-1.jpg');">
             <div class="hero-container-master">
@@ -143,164 +151,156 @@
             </div>
         </section>
 
-        <!-- Principios Fundamentales - GRID RESPONSIVE PHI PREMIUM directamente anidado -->
-        <div class="grid-flex m0 p3">
-            <!-- Elemento Header - Ocupa 2 columnas por defecto -->
+        <!-- Principios fundamentales -->
+        <div id="fundamentos" class="grid-flex m0 p3">
             <div class="card grid-flex__header">
-                <h1 class="mb1">sistema de diseño</h1>
+                <h1 class="mb1">Sistema de diseño</h1>
                 <p class="card__text mb1">Tokens, tipografía, layout, componentes. Una fuente de verdad para todos los proyectos web.</p>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Tres tamaños tipográficos</h3>
-                    <p class="card__text mb1">Large, medium, small. H1 usa large; H2-H3, nav y blockquote usan medium; todo lo demás usa small. Clamp fluido entre móvil y desktop.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Si aparece un cuarto tamaño, el problema es de jerarquía.</p>
+                    <h3 class="card__title mb1">Escala tipográfica</h3>
+                    <p class="card__text mb1">4 tamaños base (large, medium, base, small) + display especial para heros. Clamp fluido entre móvil y desktop, sin media queries.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> si necesitas un 6º tamaño, el problema es de jerarquía.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
                     <h3 class="card__title mb1">tokens.css como núcleo</h3>
-                    <p class="card__text mb1">Todas las variables viven en un solo archivo. Cada proyecto lo copia y sobreescribe solo lo que necesita distinto.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Si un valor no viene de un token, sobra.</p>
+                    <p class="card__text mb1">Todas las variables en un solo archivo. Cada proyecto lo copia y sobreescribe solo lo que difiere.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> si un valor no viene de un token, sobra.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
                     <h3 class="card__title mb1">Paleta CMY + grises</h3>
-                    <p class="card__text mb1">5 colores de marca (cyan, magenta, yellow, negro, blanco), escala de grises 50-900, 5 acentos funcionales con variantes AA-safe para texto.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Si el color no está en tokens, no existe.</p>
+                    <p class="card__text mb1">Tres primarios puros (cyan, magenta, yellow) más negro y blanco. Escala de grises 50–900. Cinco acentos funcionales con variantes AA-safe.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> si el color no está en tokens, no existe.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Escala de espaciado áurea</h3>
-                    <p class="card__text mb1">12 tokens de --space-1 a --space-24 con progresión basada en φ (1.618). Más 4 tokens semánticos para dimensiones de componentes.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Nunca hardcodear padding ni margin — usar tokens.</p>
+                    <h3 class="card__title mb1">Espaciado áureo</h3>
+                    <p class="card__text mb1">Doce tokens de --space-1 a --space-24 con progresión basada en φ (1.618). Cuatro tokens semánticos adicionales para dimensiones de componentes.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> nunca hardcodear padding ni margin.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Cascade layers</h3>
-                    <p class="card__text mb1">@layer tokens, base, layout, components, utilities. La especificidad la controla la capa, no el selector. Sin guerras de especificidad.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Utilities siempre gana. Tokens siempre pierde.</p>
+                    <h3 class="card__title mb1">Cascade Layers</h3>
+                    <p class="card__text mb1">@layer tokens, base, layout, components, utilities. La especificidad la gobierna la capa, no el selector.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> utilities siempre gana, tokens siempre pierde.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
                     <h3 class="card__title mb1">BEM estricto</h3>
-                    <p class="card__text mb1">Bloques, elementos, modificadores. Prefijos .c- para componentes, .o- para objetos layout, .u- para utilidades. Código nuevo siempre con prefijo.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Una clase por elemento. Sin encadenamiento innecesario.</p>
+                    <p class="card__text mb1">Bloque, elemento, modificador. Prefijos .c- componentes, .o- objetos layout, .u- utilidades. Código nuevo siempre con prefijo.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> una clase por elemento, sin encadenamiento.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1">Mobile-first responsive</h3>
-                    <p class="card__text mb1">Base = móvil. Media queries con width >= para cada breakpoint. Breakpoints por contenido, no por dispositivo. Grid + flexbox donde toca.</p>
-                    <p class="card__text mb0"><strong>Regla:</strong> Grid para layout de página, flexbox para alineación interna.</p>
+                    <h3 class="card__title mb1">Mobile-first</h3>
+                    <p class="card__text mb1">Base = móvil. Media queries con width >= por breakpoint. Breakpoints dictados por el contenido, no por el dispositivo.</p>
+                    <p class="card__text mb0"><strong>Regla:</strong> grid para layout de página, flexbox para alineación interna.</p>
                 </div>
             </div>
 
-            <!-- ELEMENTO SEXTO - Sub-grid con 5 elementos -->
-            <!-- Sub-grid con 5 elementos (niveles 01234) -->
+            <!-- Campos 01234 -->
             <div class="sub-grid">
                 <div>
-                    <strong>0</strong> <span class="text-xs">Campo cuántico - Potencial infinito y curiosidad</span>
+                    <strong>0</strong> <span class="text-xs">Potencial — vacío fértil, campo abierto</span>
                 </div>
                 <div>
-                    <strong>1</strong> <span class="text-xs">Esencia - Claridad y decisiones nucleares</span>
+                    <strong>1</strong> <span class="text-xs">Esencia — centro, voluntad, foco</span>
                 </div>
                 <div>
-                    <strong>2</strong> <span class="text-xs">Análisis - Diferenciación y memoria</span>
+                    <strong>2</strong> <span class="text-xs">Diferenciación — análisis, criba, memoria</span>
                 </div>
                 <div>
-                    <strong>3</strong> <span class="text-xs">Comunicación - Conexión y síntesis</span>
+                    <strong>3</strong> <span class="text-xs">Conexión — síntesis, comunicación, red</span>
                 </div>
                 <div>
-                    <strong>4</strong> <span class="text-xs">Materialización - Acción y resultados</span>
+                    <strong>4</strong> <span class="text-xs">Materialización — acción, forma, resultado</span>
                 </div>
             </div>
-
 
             <div class="card">
                 <div class="card__body">
                     <h3 class="card__title">Sin valores hardcodeados</h3>
-                    <p class="card__text">Nada de hex sueltos, px fijos ni font-weights crudos. Si existe un token, se usa el token. Si no existe, se crea o se cuestiona la necesidad.</p>
-                    <p class="card__text"><strong>Regla:</strong> Los números mágicos son deuda técnica.</p>
+                    <p class="card__text">Ni hex sueltos, ni px fijos, ni font-weights crudos. Si existe un token, se usa. Si no existe, se crea o se cuestiona la necesidad.</p>
+                    <p class="card__text"><strong>Regla:</strong> los números mágicos son deuda técnica.</p>
                 </div>
             </div>
 
-            <!-- ELEMENTO CON FONDO DE IMAGEN - Solo imagen, sin contenido -->
-            <div class="card card--image-only p0">
-            </div>
+            <!-- Card solo imagen -->
+            <div class="card card--image-only p0"></div>
 
-            <div class="card p3" style="background-color: var(--color-gray-100);">
+            <div class="card card--gray-bg p3">
                 <div class="card__body m0">
-                    <h3 class="card__title mb1" style="color: var(--color-text-primary);">Último Elemento Inteligente
-                    </h3>
-                    <p class="card__text mb1">Como último elemento del grid, automáticamente me expando a toda la
-                        fila disponible. El grid container controla este comportamiento con :last-child.</p>
-                    <p class="card__text mb0"><strong>Principio:</strong> CSS Grid permite comportamientos
-                        inteligentes sin clases adicionales, solo desde el contenedor.</p>
+                    <h3 class="card__title mb1">Último elemento del grid</h3>
+                    <p class="card__text mb1">El último hijo se expande a toda la fila disponible. El contenedor controla este comportamiento con :last-child.</p>
+                    <p class="card__text mb0"><strong>Principio:</strong> CSS Grid genera comportamientos inteligentes sin clases adicionales.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Basic HTML Elements Section - CONTAINER GRID APLICADO -->
-        <section id="elementos-html" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+        <!-- Elementos HTML base -->
+        <section id="elementos-html" class="section section--alt pt2 pb2">
             <div class="container-master">
                 <header class="section__header">
-                    <h2 class="section__title">Elementos HTML Básicos</h2>
-                    <p class="section__subtitle">Selectores de elemento con tipografía del sistema. Sin clases — el HTML semántico hereda los tokens.</p>
+                    <h2 class="section__title">Elementos HTML</h2>
+                    <p class="section__subtitle">Selectores de elemento con tipografía del sistema. El HTML semántico hereda los tokens sin clases.</p>
                 </header>
                 <div class="grid-flex">
-                    
+
                     <div>
                         <h3>Lista no ordenada</h3>
                         <ul>
-                            <li>Primer elemento de la lista</li>
-                            <li>Segundo elemento de la lista</li>
-                            <li>Tercer elemento de la lista</li>
+                            <li>Tokens centralizados en un archivo</li>
+                            <li>Tres tamaños tipográficos con clamp</li>
+                            <li>Escala de espaciado áurea</li>
                         </ul>
                     </div>
                     <div>
                         <h3>Lista ordenada</h3>
                         <ol>
-                            <li>Primer elemento ordenado</li>
-                            <li>Segundo elemento ordenado</li>
-                            <li>Tercer elemento ordenado</li>
+                            <li>Definir tokens en :root</li>
+                            <li>Asignar capas con @layer</li>
+                            <li>Componer componentes BEM</li>
                         </ol>
                     </div>
 
                     <div>
-                        <h3>Párrafos y Enlaces</h3>
-                        <p>Este es un párrafo de ejemplo con un <a href="#">enlace de texto</a>. Los enlaces deben
-                            ser claros y distinguibles.</p>
-                        <p><strong>Texto en negrita</strong> y <em>texto en cursiva</em> para énfasis.</p>
+                        <h3>Texto inline</h3>
+                        <p>Párrafo con <a href="#tipografia">enlace a tipografía</a> — subrayado visible en hover.</p>
+                        <p><strong>Negrita</strong>, <em>cursiva</em>, <mark>marcado</mark>, <code>código inline</code>.</p>
+                        <p><small>Texto small para disclaimers</small> y <abbr title="Design System">DS</abbr> como abreviatura.</p>
+                        <p>Atajo de teclado: <kbd>Ctrl</kbd> + <kbd>S</kbd> para guardar.</p>
                     </div>
                 </div>
 
                 <hr class="separator">
 
-                <h3>Citas</h3>
+                <h3>Cita</h3>
                 <blockquote>
-                    <p>La tipografía es la arquitectura del contenido. Un buen sistema tipográfico permite que la
-                        información fluya naturalmente, respetando las proporciones matemáticas que hacen que la
-                        lectura sea cómoda y efectiva.</p>
+                    <p>La tipografía es la arquitectura del contenido. Un buen sistema tipográfico permite que la información fluya respetando las proporciones que hacen la lectura cómoda.</p>
                     <footer>— Sergio Forés</footer>
                 </blockquote>
-
+            </div>
         </section>
 
         <hr class="separator">
 
-        <!-- Typography Section -->
+        <!-- Tipografía -->
         <section id="tipografia" class="section">
             <header class="section__header">
                 <h2 class="section__title">Tipografía</h2>
@@ -308,242 +308,201 @@
 
             <div class="grid-flex">
 
-                <!-- 3 Tamaños -->
-                    <div class="sub-grid">
-                        <div style="font-size: var(--text-large);">
-                            Large Text
-                        </div>
-                        <div style="font-size: var(--text-medium);">
-                            Medium Text
-                        </div>
-                        <div style="font-size: var(--text-small);">
-                            Small Text
-                        </div>
+                <!-- Tamaños — display especial + 4 base -->
+                    <div class="sub-grid sub-grid--stack">
+                        <div><span class="demo-display">Display <span class="demo-tag">text-display</span></span></div>
+                        <div><h1 class="demo-heading">Large para titulares principales <span class="demo-tag">text-large</span></h1></div>
+                        <div><h3 class="demo-heading">Medium para títulos de sección <span class="demo-tag">text-medium</span></h3></div>
+                        <div><p>Base para párrafos y texto de lectura <span class="demo-tag">text-base</span></p></div>
+                        <div><span class="demo-small">Small para UI, labels y texto auxiliar <span class="demo-tag">text-small</span></span></div>
                     </div>
 
                 <!-- Jerarquía HTML -->
-                    <div class="sub-grid">
-                        <div>
-                            <h1 style="margin: 0;">Título H1</h1>
-                        </div>
-                        <div>
-                            <h2 style="margin: 0;">Título H2</h2>
-                        </div>
-                        <div>
-                            <h3 style="margin: 0;">Título H3</h3>
-                        </div>
-                        <div>
-                            <h4 style="margin: 0;">Título H4</h4>
-                        </div>
-                        <div>
-                            <h5 style="margin: 0;">Título H5</h5>
-                        </div>
-                        <div>
-                            <h6 style="margin: 0;">Título H6</h6>
-                        </div>
+                    <div class="sub-grid sub-grid--stack">
+                        <div><h1 class="demo-heading">Sistema de diseño <span class="demo-tag">h1</span></h1></div>
+                        <div><h2 class="demo-heading">Tipografía y color <span class="demo-tag">h2</span></h2></div>
+                        <div><h3 class="demo-heading">Tokens centralizados <span class="demo-tag">h3</span></h3></div>
+                        <div><h4 class="demo-heading">Escala áurea de espaciado <span class="demo-tag">h4</span></h4></div>
+                        <div><h5 class="demo-heading">Cascade layers <span class="demo-tag">h5</span></h5></div>
+                        <div><h6 class="demo-heading">Fuente única de verdad <span class="demo-tag">h6</span></h6></div>
                     </div>
 
-                <!-- Font Weights -->
+                <!-- Font Weights — 5 pesos -->
                     <div class="sub-grid">
-                        <div style="font-weight: var(--font-weight-light);">
-                            Light Weight
+                        <div class="demo-weight-light">Light <span class="demo-tag">200</span></div>
+                        <div class="demo-weight-normal">Regular <span class="demo-tag">400</span></div>
+                        <div class="demo-weight-medium">Medium <span class="demo-tag">500</span></div>
+                        <div class="demo-weight-semibold">Semibold <span class="demo-tag">600</span></div>
+                        <div class="demo-weight-bold">Bold <span class="demo-tag">800</span></div>
+                    </div>
+
+                <!-- Line Heights -->
+                    <div class="demo-lh-grid">
+                        <div class="demo-block">
+                            <code>tight (1.2)</code>
+                            <p class="demo-lh-tight">Bloques densos de texto. Cada línea cerca de la siguiente. Títulos, headers, UI compacta.</p>
                         </div>
-                        <div style="font-weight: var(--font-weight-normal);">
-                            Normal Weight
+                        <div class="demo-block">
+                            <code>normal (1.5)</code>
+                            <p class="demo-lh-normal">Estándar del sistema. Equilibrio entre densidad y legibilidad para textos corridos.</p>
                         </div>
-                        <div style="font-weight: var(--font-weight-medium);">
-                            Medium Weight
-                        </div>
-                        <div style="font-weight: var(--font-weight-semibold);">
-                            Semibold Weight
-                        </div>
-                        <div style="font-weight: var(--font-weight-bold);">
-                            Bold Weight
+                        <div class="demo-block">
+                            <code>relaxed (1.8)</code>
+                            <p class="demo-lh-relaxed">Máxima respiración vertical. Bloques largos de lectura, notas, descripción extendida.</p>
                         </div>
                     </div>
-                </div>
 
             </div>
         </section>
 
         <hr class="separator">
 
-        <!-- Color Palette Section - GRID-FLEX PARA LAYOUT PRINCIPAL -->
+        <!-- Paleta de colores -->
         <section id="colores" class="section pt2">
             <header class="section__header">
-                <h2 class="section__title">Paleta de Colores</h2>
-                <p class="section__subtitle">CMY puros para marca y decoración, grises para UI, acentos funcionales con variantes AA-safe para texto legible.</p>
+                <h2 class="section__title">Paleta de colores</h2>
+                <p class="section__subtitle">4 colores de marca para decoración. Neutros para UI. Acentos funcionales con variantes AA-safe para texto.</p>
             </header>
 
-            <!-- GRID-FLEX: Layout principal para grupos de colores -->
             <div class="grid-flex">
 
-                <!-- Colores Puros -->
+                <!-- Marca -->
                 <div>
-                    <h4>Colores Puros</h4>
+                    <h4>Marca</h4>
                     <div class="sub-grid sub-grid--color-palette">
-                        <div style="background: var(--color-yellow); color: var(--color-black);">
-                            Amarillo
-                        </div>
-                        <div style="background: var(--color-cyan); color: var(--color-black);">
-                            Cyan
-                        </div>
-                        <div style="background: var(--color-magenta); color: var(--color-white);">
-                            Magenta
-                        </div>
-                        <div style="background: var(--color-black); color: var(--color-white);">
-                            Negro
-                        </div>
-                        <div style="background: var(--color-white); color: var(--color-black);">
-                            Blanco
-                        </div>
+                        <div class="swatch--yellow">Amarillo</div>
+                        <div class="swatch--brand-a">Brand A</div>
+                        <div class="swatch--brand-b">Brand B</div>
+                        <div class="swatch--brand-c">Brand C</div>
                     </div>
                 </div>
 
-                <!-- Escala Monocromática -->
+                <!-- Neutros -->
                 <div>
-                    <h4>Escala Monocromática</h4>
+                    <h4>Neutros</h4>
                     <div class="sub-grid sub-grid--color-palette">
-                        <div style="background: var(--color-gray-700); color: var(--color-white);">
-                            Gray 700
-                        </div>
-                        <div style="background: var(--color-gray-500); color: var(--color-white);">
-                            Gray 500
-                        </div>
-                        <div style="background: var(--color-gray-400); color: var(--color-white);">
-                            Gray 400
-                        </div>
-                        <div style="background: var(--color-gray-300); color: var(--color-black);">
-                            Gray 300
-                        </div>
-                        <div style="background: var(--color-gray-200); color: var(--color-black);">
-                            Gray 200
-                        </div>
+                        <div class="swatch--black">Negro</div>
+                        <div class="swatch--white">Blanco</div>
+                        <div class="swatch--gray-700">Gray 700</div>
+                        <div class="swatch--gray-400">Gray 400</div>
+                        <div class="swatch--gray-200">Gray 200</div>
                     </div>
                 </div>
 
-                <!-- Colores Semánticos -->
+                <!-- Acentos -->
                 <div>
-                    <h4>Colores Semánticos</h4>
+                    <h4>Acentos</h4>
                     <div class="sub-grid sub-grid--color-palette">
-                        <div style="background: var(--color-accent-primary); color: var(--color-white);">
-                            Primary
-                        </div>
-                        <div style="background: var(--color-accent-secondary); color: var(--color-white);">
-                            Secondary
-                        </div>
-                        <div style="background: var(--color-accent-warning); color: var(--color-black);">
-                            Warning
-                        </div>
-                        <div style="background: var(--color-accent-error); color: var(--color-white);">
-                            Error
-                        </div>
-                        <div style="background: var(--color-accent-info); color: var(--color-white);">
-                            Info
-                        </div>
+                        <div class="swatch--primary">Primary</div>
+                        <div class="swatch--secondary">Secondary</div>
+                        <div class="swatch--warning">Warning</div>
+                        <div class="swatch--error">Error</div>
+                        <div class="swatch--info">Info</div>
                     </div>
                 </div>
-
-
 
             </div>
         </section>
 
         <hr class="separator">
 
-        <!-- Grid System Section - GRID-FLEX PARA LAYOUT PRINCIPAL -->
-        <section id="grid" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+        <!-- Grid -->
+        <section id="grid" class="section section--alt pt2 pb2">
 
             <header class="section__header">
-                <h2 class="section__title">Sistema de Grid</h2>
-                <p class="section__subtitle">Grid CSS responsive con gap áureo. Padding = gap en todo el sistema.</p>
+                <h2 class="section__title">Grid</h2>
+                <p class="section__subtitle">CSS Grid responsive con gap áureo. El padding siempre coincide con el gap.</p>
             </header>
 
-            <!-- GRID-FLEX: Layout principal para tipos de grid -->
-            <div class="grid-flex" style="border: var(--border-width-thick) dashed var(--color-magenta); background: color-mix(in srgb, var(--color-magenta) 5%, transparent);">
+            <div class="grid-flex demo-grid-container">
 
-                <!-- Grid Header - Ocupa doble espacio -->
-                <div class="grid-flex__header" style="border: var(--border-width-medium) solid var(--color-black); background: color-mix(in srgb, var(--color-black) 5%, transparent); padding: var(--space-xl);">
-                    <h4>Grid Container (Magenta)</h4>
-                    <p>Header Element (Negro) - Ocupa 2 columnas automáticamente</p>
+                <div class="grid-flex__header demo-grid-header">
+                    <h4>Contenedor</h4>
+                    <p>El header ocupa dos columnas automáticamente</p>
                 </div>
 
-                <!-- Grid Elemento 1 -->
-                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
-                    <h4>Grid Item 1</h4>
-                    <p>Elemento estándar (Cyan) - Se adapta automáticamente</p>
+                <div class="demo-grid-item">
+                    <h4>Item 1</h4>
+                    <p>auto-fit minmax — se adapta al espacio disponible</p>
                 </div>
 
-                <!-- Grid Elemento 2 -->
-                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
-                    <h4>Grid Item 2</h4>
-                    <p>Auto-fit minmax(250px, 1fr) - Responsive inteligente</p>
+                <div class="demo-grid-item">
+                    <h4>Item 2</h4>
+                    <p>Responsive sin media queries — el grid decide</p>
                 </div>
 
-                <!-- Grid Elemento 3 -->
-                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
-                    <h4>Grid Item 3</h4>
-                    <p>Gap φ = 1.618rem - Consonancia matemática</p>
+                <div class="demo-grid-item">
+                    <h4>Item 3</h4>
+                    <p>Gap φ = 1.618rem — proporción áurea</p>
                 </div>
 
-                <!-- Grid Elemento 4 -->
-                <div style="border: var(--border-width-medium) solid var(--color-cyan); background: color-mix(in srgb, var(--color-cyan) 5%, transparent); padding: var(--space-xl);">
-                    <h4>Grid Item 4</h4>
-                    <p>Mobile → Tablet → Desktop - Breakpoints fluidos</p>
+                <div class="demo-grid-item">
+                    <h4>Item 4</h4>
+                    <p>Móvil → tablet → desktop — fluido</p>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- ELIMINADA Layout Section - GRID-FLEX PARA LAYOUT PRINCIPAL -->
-
         <hr class="separator">
 
-        <!-- Components Section - CONTAINER GRID APLICADO -->
+        <!-- Componentes -->
         <section id="componentes" class="section">
             <header class="section__header">
                 <h2 class="section__title">Componentes</h2>
-                <p class="section__subtitle">Elementos reutilizables que heredan del sistema base. Construcción
-                    modular sin duplicación de código.</p>
+                <p class="section__subtitle">Piezas reutilizables construidas con tokens del sistema. Cada componente hereda, ninguno duplica.</p>
             </header>
 
             <div class="grid-flex">
 
-                <!-- Botones — todas las variantes del sistema -->
-                <div class="grid">
+                <!-- Botones — todas las variantes del sistema en grid -->
+                <div>
                     <h3>Botones</h3>
-                    <button class="btn btn--primary">Primario</button>
-                    <button class="btn btn--secondary">Secundario</button>
-                    <button class="btn btn--ghost">Ghost</button>
-                    <button class="btn btn--primary btn--fixed">Ancho fijo</button>
-                    <button class="btn btn--cta-hero">CTA Hero</button>
-                    <button class="btn btn--back-to-top" title="Back to Top">
-                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
-                            <polyline points="9,18 15,12 9,6" />
-                        </svg>
-                    </button>
-                    <button class="btn btn--circular" title="Circular">
-                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="12" y1="8" x2="12" y2="16"/>
-                            <line x1="8" y1="12" x2="16" y2="12"/>
-                        </svg>
-                    </button>
-                    <button class="btn btn--primary" disabled>Deshabilitado</button>
+                    <div class="demo-btn-grid">
+                        <button class="btn btn--primary">Primario</button>
+                        <button class="btn btn--secondary">Secundario</button>
+                        <button class="btn btn--ghost">Ghost</button>
+                        <button class="btn btn--primary" disabled>Deshabilitado</button>
+                    </div>
+                    <h4 class="mt6">Ancho fijo</h4>
+                    <div class="demo-btn-flex">
+                        <button class="btn btn--primary btn--fixed-sm">Fijo SM</button>
+                        <button class="btn btn--primary btn--fixed">Fijo M</button>
+                        <button class="btn btn--secondary btn--fixed">Fijo secundario</button>
+                        <button class="btn btn--primary btn--fixed-lg">Fijo LG</button>
+                    </div>
+                    <h4 class="mt6">Especiales</h4>
+                    <div class="demo-btn-flex">
+                        <button class="btn btn--cta-hero">CTA Hero</button>
+                        <button class="btn btn--back-to-top" title="Back to Top">
+                            <svg class="icon icon--sm icon--rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                <polyline points="9,18 15,12 9,6" />
+                            </svg>
+                        </button>
+                        <button class="btn btn--circular" title="Circular">
+                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
                 
                 <!-- Formulario — inputs, select, textarea, checkbox, radio -->
                 <div>
                 <h3>Formulario</h3>
                 <form class="form form--constrained">
-                    <div class="form__field">
-                        <label for="nombre" class="form__label">Nombre</label>
-                        <input type="text" id="nombre" class="form__input" placeholder="Tu nombre">
-                    </div>
-                    <div class="form__field">
-                        <label for="email" class="form__label">Email</label>
-                        <input type="email" id="email" class="form__input" placeholder="tu@email.com">
+                    <div class="demo-form-row">
+                        <div class="form__field">
+                            <label for="nombre" class="form__label">Nombre</label>
+                            <input type="text" id="nombre" class="form__input" placeholder="Tu nombre">
+                        </div>
+                        <div class="form__field">
+                            <label for="email" class="form__label">Email</label>
+                            <input type="email" id="email" class="form__input" placeholder="tu@email.com">
+                        </div>
                     </div>
                     <div class="form__field">
                         <label for="proyecto" class="form__label">Tipo de proyecto</label>
@@ -558,41 +517,43 @@
                         <label for="mensaje" class="form__label">Mensaje</label>
                         <textarea id="mensaje" class="form__textarea" placeholder="Describe tu proyecto"></textarea>
                     </div>
-                    <fieldset class="form__fieldset">
-                        <legend>Plataforma</legend>
-                        <div class="form__options">
-                            <label class="form__radio">
-                                <input type="radio" name="plataforma" value="desktop" checked>
-                                Desktop
-                            </label>
-                            <label class="form__radio">
-                                <input type="radio" name="plataforma" value="mobile">
-                                Mobile
-                            </label>
-                            <label class="form__radio">
-                                <input type="radio" name="plataforma" value="ambas">
-                                Ambas
-                            </label>
-                        </div>
-                    </fieldset>
-                    <fieldset class="form__fieldset">
-                        <legend>Módulos</legend>
-                        <div class="form__options">
-                            <label class="form__checkbox">
-                                <input type="checkbox" name="modulos" value="tokens" checked>
-                                Tokens CSS
-                            </label>
-                            <label class="form__checkbox">
-                                <input type="checkbox" name="modulos" value="tipografia">
-                                Tipografía
-                            </label>
-                            <label class="form__checkbox">
-                                <input type="checkbox" name="modulos" value="componentes">
-                                Componentes
-                            </label>
-                        </div>
-                    </fieldset>
-                    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                    <div class="demo-form-row">
+                        <fieldset class="form__fieldset">
+                            <legend>Plataforma</legend>
+                            <div class="form__options">
+                                <label class="form__radio">
+                                    <input type="radio" name="plataforma" value="desktop" checked>
+                                    Desktop
+                                </label>
+                                <label class="form__radio">
+                                    <input type="radio" name="plataforma" value="mobile">
+                                    Mobile
+                                </label>
+                                <label class="form__radio">
+                                    <input type="radio" name="plataforma" value="ambas">
+                                    Ambas
+                                </label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="form__fieldset">
+                            <legend>Módulos</legend>
+                            <div class="form__options">
+                                <label class="form__checkbox">
+                                    <input type="checkbox" name="modulos" value="tokens" checked>
+                                    Tokens CSS
+                                </label>
+                                <label class="form__checkbox">
+                                    <input type="checkbox" name="modulos" value="tipografia">
+                                    Tipografía
+                                </label>
+                                <label class="form__checkbox">
+                                    <input type="checkbox" name="modulos" value="componentes">
+                                    Componentes
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="demo-form-actions">
                         <button class="btn btn--primary" type="submit">Enviar</button>
                         <button class="btn btn--secondary" type="reset">Limpiar</button>
                     </div>
@@ -603,11 +564,11 @@
 
         <hr class="separator">
 
-        <!-- Features Section -->
-        <section id="features" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+        <!-- Cards -->
+        <section id="features" class="section section--alt pt2 pb2">
             <header class="section__header">
-                <h2 class="section__title">Feature Cards</h2>
-                <p class="section__subtitle">Cards con imagen, overlay, layout de dos columnas y variantes circulares.</p>
+                <h2 class="section__title">Cards</h2>
+                <p class="section__subtitle">Variantes con imagen, overlay, dos columnas, fondo de color y forma circular.</p>
             </header>
             
                 
@@ -652,7 +613,7 @@
                     <div class="grid--cards">
                         <div class="features__card">
                             <img src="assets/images/abstract-1.jpg"
-                                alt="Conceptual Design - AI System" class="features__card-image">
+                                alt="Composición abstracta" class="features__card-image">
                             <div class="features__card-overlay">
                                 <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
@@ -661,66 +622,64 @@
                                 </svg>
                             </div>
                             <div class="features__card-content">
-                                <span class="features__card-category">Componente</span>
-                                <h4 class="features__card-title">Card con overlay</h4>
-                                <p class="features__card-description">Imagen de fondo con capa semitransparente e icono centrado al hover.</p>
+                                <span class="features__card-category">Overlay</span>
+                                <h4 class="features__card-title">Imagen + overlay</h4>
+                                <p class="features__card-description">Capa semitransparente con icono centrado al hover.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--centered">
                             <img src="assets/images/ia-optimus-humanoid.jpg"
-                                alt="AI Design Process" class="features__card-image">
+                                alt="Figura robótica" class="features__card-image">
                             <div class="features__card-content">
-                                <h4 class="features__card-title">Card centrada</h4>
-                                <p class="features__card-description">Variante sin overlay: imagen arriba, contenido centrado debajo.</p>
+                                <h4 class="features__card-title">Centrada</h4>
+                                <p class="features__card-description">Imagen arriba, contenido centrado debajo. Sin overlay.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--bg-only" style="background-image: url('assets/images/img-015.jpeg');">
                             <div class="features__card-content features__card-content--overlay">
-                                <span class="features__card-category">Variante</span>
-                                <h4 class="features__card-title">Solo imagen</h4>
-                                <p class="features__card-description">Card con background-image y texto sobre capa oscura. Sin elemento img.</p>
+                                <span class="features__card-category">Background</span>
+                                <h4 class="features__card-title">Solo fondo</h4>
+                                <p class="features__card-description">background-image con texto sobre capa oscura. Sin elemento img.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--color-bg">
                             <div class="features__card-content">
-                                <span class="features__card-category">Digital</span>
-                                <h4 class="features__card-title">Color Card</h4>
-                                <p class="features__card-description">Tarjeta con fondo de color puro y alto contraste visual.</p>
+                                <span class="features__card-category">Color</span>
+                                <h4 class="features__card-title">Fondo sólido</h4>
+                                <p class="features__card-description">Color puro como fondo. Alto contraste sin imagen.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--circular">
                             <div class="features__card-content">
                                 <span class="features__card-category">Forma</span>
                                 <h4 class="features__card-title">Circular</h4>
-                                <p class="features__card-description">Diseño circular centrado y equilibrado.</p>
+                                <p class="features__card-description">border-radius: 50%. Contenido centrado.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--clickable" style="background-image: url('assets/images/img-025.jpeg');" onclick="alert('Card clicked!')">
                             <div class="features__card-content">
                                 <span class="features__card-category">Interacción</span>
-                                <h4 class="features__card-title">Clickable Card</h4>
-                                <p class="features__card-description">Toda la tarjeta es interactiva con efectos visuales al hover.</p>
+                                <h4 class="features__card-title">Clickable</h4>
+                                <p class="features__card-description">Toda la superficie es interactiva. Cursor y escala al hover.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--two-cols">
                             <img src="assets/images/img-040.jpeg"
-                                alt="AI Collaboration" class="features__card-image">
+                                alt="Proceso de diseño" class="features__card-image">
                             <div class="features__card-content">
                                 <span class="features__card-category">Layout</span>
-                                <h4 class="features__card-title">Two Columns</h4>
-                                <p class="features__card-description">Layout de dos columnas: imagen a la izquierda, contenido a la derecha. Se apila en móvil.</p>
-                                <p class="features__card-description">Grid CSS con control de proporciones por breakpoint.</p>
+                                <h4 class="features__card-title">Dos columnas</h4>
+                                <p class="features__card-description">Imagen a la izquierda, contenido a la derecha. Se apila en móvil.</p>
                             </div>
                         </div>
                         <div class="features__card features__card--two-cols-reverse">
                             <div class="features__card-content">
                                 <span class="features__card-category">Layout</span>
-                                <h4 class="features__card-title">Two Columns Reverse</h4>
-                                <p class="features__card-description">Orden invertido: contenido a la izquierda, imagen a la derecha. Crea ritmo visual alternado.</p>
-                                <p class="features__card-description">Misma estructura grid que Two Columns, con order invertido en desktop.</p>
+                                <h4 class="features__card-title">Dos columnas invertida</h4>
+                                <p class="features__card-description">Contenido a la izquierda, imagen a la derecha. Ritmo alternado.</p>
                             </div>
                             <img src="assets/images/img-015.jpeg"
-                                alt="Minimalist AI Design" class="features__card-image">
+                                alt="Diseño minimalista" class="features__card-image">
                         </div>
                 </div>
 
@@ -737,10 +696,8 @@
             </div>
         </section>
 
-        <!-- <hr class="separator--wide"> -->
-
-        <!-- Code Windows — syntax highlighting CSS puro -->
-        <section id="codigo" class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+        <!-- Código — syntax highlighting CSS puro -->
+        <section id="codigo" class="section section--alt pt2 pb2">
             <header class="section__header">
                 <h2 class="section__title">Código como Componente</h2>
                 <p class="section__subtitle">Ventanas de código con syntax highlighting CSS puro — cero JavaScript.</p>
@@ -760,13 +717,15 @@
                         <div class="c-code__body">
                             <pre><code><span class="c-code__comment">/* Fuente única de verdad */</span>
 <span class="c-code__tag">:root</span> {
-  <span class="c-code__property">--text-large</span>: <span class="c-code__value">clamp(2.618rem, calc(2.4rem + 1.09vw), 3.236rem)</span>;
-  <span class="c-code__property">--text-medium</span>: <span class="c-code__value">clamp(1.618rem, calc(1.5rem + 0.59vw), 1.927rem)</span>;
-  <span class="c-code__property">--text-small</span>: <span class="c-code__value">clamp(0.875rem, calc(0.85rem + 0.3vw), 1.05rem)</span>;
+  <span class="c-code__property">--text-display</span>: <span class="c-code__value">clamp(2.5rem, 7.5vw, 6.5rem)</span>;
+  <span class="c-code__property">--text-large</span>: <span class="c-code__value">clamp(2.618rem, ...)</span>;
+  <span class="c-code__property">--text-medium</span>: <span class="c-code__value">clamp(1.618rem, ...)</span>;
+  <span class="c-code__property">--text-small</span>: <span class="c-code__value">clamp(0.875rem, ...)</span>;
 
-  <span class="c-code__property">--color-cyan</span>: <span class="c-code__value">#00FFFF</span>;
-  <span class="c-code__property">--color-magenta</span>: <span class="c-code__value">#FF00FF</span>;
   <span class="c-code__property">--color-yellow</span>: <span class="c-code__value">#FFFF00</span>;
+  <span class="c-code__property">--color-brand-a</span>: <span class="c-code__value">#ce704f</span>;
+  <span class="c-code__property">--color-brand-b</span>: <span class="c-code__value">#6cc1c0</span>;
+  <span class="c-code__property">--color-brand-c</span>: <span class="c-code__value">#7cee95</span>;
 }</code></pre>
                         </div>
                     </div>
@@ -810,8 +769,8 @@
                     <!-- Dropdown -->
                     <div>
                         <h3>Dropdown CSS</h3>
-                        <p style="margin-bottom: var(--space-4);">Menú desplegable activado por <code>:focus-within</code> — cero JavaScript.</p>
-                        <div style="min-height: var(--space-20);">
+                        <p class="mb1">Menú desplegable activado por <code>:focus-within</code> — cero JavaScript.</p>
+                        <div class="demo-dropdown-area">
                             <div class="dropdown">
                                 <button class="dropdown__trigger" type="button">
                                     Explorar secciones
@@ -842,7 +801,7 @@
                     <!-- Notificaciones -->
                     <div>
                         <h3>Notificaciones</h3>
-                        <p style="margin-bottom: var(--space-4);">Bloques de aviso con variantes semánticas — info, warning, error, success.</p>
+                        <p class="mb1">Bloques de aviso con variantes semánticas — info, warning, error, success.</p>
                         <div class="notification">
                             <h4>Fuente única de verdad</h4>
                             <p>Cada proyecto copia <code>tokens.css</code> e importa antes que cualquier otro CSS. Solo se sobreescriben las excepciones.</p>
@@ -860,10 +819,10 @@
                     <!-- Scroll to Top — botón circular cyan -->
                     <div>
                         <h3>Back to Top</h3>
-                        <p style="margin-bottom: var(--space-4);">Botón circular fijo. Cyan → negro al hover. <code>.back-to-top--visible</code> lo muestra.</p>
-                        <div style="position: relative; background: var(--color-gray-100); padding: var(--space-8); min-height: var(--space-24);">
-                            <button class="back-to-top back-to-top--visible" style="position: absolute; bottom: var(--space-4); right: var(--space-4);" onclick="scrollToTop()">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
+                        <p class="mb1">Botón circular fijo. Cyan → negro al hover. <code>.back-to-top--visible</code> lo muestra.</p>
+                        <div class="demo-btt-area">
+                            <button class="back-to-top back-to-top--visible demo-btt-positioned" onclick="scrollToTop()">
+                                <svg class="icon icon--sm icon--rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
                                     <polyline points="9,18 15,12 9,6"></polyline>
                                 </svg>
                             </button>
@@ -880,10 +839,10 @@
         <section id="slider" class="section pt2 pb2">
             <header class="section__header">
                 <h2 class="section__title">Slider</h2>
-                <p class="section__subtitle">Carrusel con <code>translateX</code> en píxeles absolutos. Click en mitad izquierda/derecha para navegar.</p>
+                <p class="section__subtitle">Carrusel con <code>translateX</code> en píxeles absolutos. Flechas laterales para navegar.</p>
             </header>
             <div class="container-master">
-                <div class="c-slider" style="aspect-ratio: 16/9;" data-slider>
+                <div class="c-slider" data-slider>
                     <div class="c-slider__track" data-track>
                         <div class="c-slider__slide">
                             <img src="assets/images/abstract-1.jpg" alt="Composición abstracta">
@@ -907,38 +866,26 @@
         <hr class="separator">
 
         <!-- Sombras y radios — profundidad visual -->
-        <section class="section pt2 pb2" style="background-color: var(--color-surface-secondary);">
+        <section class="section section--alt pt2 pb2">
             <header class="section__header">
                 <h2 class="section__title">Profundidad</h2>
                 <p class="section__subtitle">Sombras progresivas y radios de borde — jerarquía visual sin color.</p>
             </header>
             <div class="container-master">
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-6); padding: var(--space-4);">
-                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-xs); border-radius: var(--border-radius-sm); text-align: center;">
-                        <strong>XS</strong>
-                    </div>
-                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-sm); border-radius: var(--border-radius-base); text-align: center;">
-                        <strong>SM</strong>
-                    </div>
-                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-base); border-radius: var(--border-radius-base); text-align: center;">
-                        <strong>Base</strong>
-                    </div>
-                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-lg); border-radius: var(--border-radius-lg); text-align: center;">
-                        <strong>LG</strong>
-                    </div>
-                    <div style="background: var(--color-surface-primary); padding: var(--space-6); box-shadow: var(--shadow-xl); border-radius: var(--border-radius-lg); text-align: center;">
-                        <strong>XL</strong>
-                    </div>
+                <div class="demo-shadow-grid">
+                    <div class="demo-shadow-card shadow-xs-demo border-radius-sm-demo"><strong>XS</strong></div>
+                    <div class="demo-shadow-card shadow-sm-demo border-radius-base-demo"><strong>SM</strong></div>
+                    <div class="demo-shadow-card shadow-base-demo border-radius-base-demo"><strong>Base</strong></div>
+                    <div class="demo-shadow-card shadow-lg-demo border-radius-lg-demo"><strong>LG</strong></div>
+                    <div class="demo-shadow-card shadow-xl-demo border-radius-lg-demo"><strong>XL</strong></div>
                 </div>
             </div>
         </section>
 
         <!-- Cita de cierre — respiro antes del footer -->
         <section class="section pt2 pb2">
-            <div class="container-master" style="text-align: center;">
-                <p style="font-size: var(--text-medium); letter-spacing: var(--letter-spacing-display); text-transform: uppercase; font-weight: var(--font-weight-bold); color: var(--color-text-primary);">
-                    Todo emana del núcleo, nada se duplica
-                </p>
+            <div class="container-master text--center">
+                <p class="demo-display-text">Todo emana del núcleo, nada se duplica</p>
             </div>
         </section>
 
@@ -993,14 +940,14 @@
             </div>
             
             <div class="footer__bottom">
-                <p>© 2026 <a href="https://sergiofores.es" class="footer__link">Sergio Forés</a> • Sistema 01234</p>
+                <p>© 2026 <a href="https://sergiofores.es" class="footer__link">Sergio Forés</a> • Web dictada a un agente de IA</p>
             </div>
         </div>
     </footer>
 
     <!-- Back to Top — botón circular fijo -->
     <button class="back-to-top back-to-top--visible" onclick="scrollToTop()">
-        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="transform: rotate(-90deg);">
+        <svg class="icon icon--sm icon--rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
             <polyline points="9,18 15,12 9,6"></polyline>
         </svg>
     </button>

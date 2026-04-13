@@ -1,5 +1,50 @@
 # Changelog - Design System Sergio Forés
 
+## [v3.2.0] - 2026-04-13 — text-base + weight book + hero display
+
+### Tipografía
+- `--text-base: clamp(1rem, calc(0.92rem + 0.3vw), 1.2rem)` — tamaño de lectura para párrafos (ratio φ desde medium)
+- `--font-weight-book: 300` — peso liviano para párrafos, legible sin ser grueso
+- `<p>` usa `--text-base` + book (300); body/UI sigue en `--text-small` + normal (400)
+- `--font-size-body` apunta a `--text-base` (antes apuntaba a `--text-small`)
+- Sistema: 4 tamaños base (large → medium → base → small) + display especial
+- Hero: `.hero-title-master` usa `--text-display` (antes `--text-large`)
+- 5 pesos: light(200), book(300), normal(400), semibold(600), bold(800)
+
+---
+
+## [v3.1.0] - 2026-04-13 — Montserrat + paleta genérica + display
+
+### Tipografía
+- Montserrat como fuente principal (cargada desde Google Fonts, 5 pesos: 200, 300, 400, 600, 800)
+- Futura eliminada — secundaria pasa a stack de sistema (Helvetica Neue, Avenir Next, Arial)
+- `--text-display: clamp(2.5rem, 7.5vw, 6.5rem)` — tamaño especial para heros y contextos editoriales
+- `--font-size-display` redirigido de `--text-large` a `--text-display`
+- 5 pesos → 4 pesos: light(200), normal(400), semibold(600), bold(800). Medium(500) fusionado en semibold
+- `--font-weight-medium` mantenido como alias legacy → apunta a semibold
+- Regla de peso: light (200) solo para text-large o text-display, nunca para texto pequeño
+
+### Paleta de colores
+- Negro y blanco movidos de "Marca" a "Neutros" (blanco, negro, grises 50-900)
+- Colores de marca renombrados a nombres genéricos (valores intercambiables sin renombrar):
+  - `--color-brand-a: #ce704f` (antes cyan)
+  - `--color-brand-b: #6cc1c0` (antes magenta)
+  - `--color-brand-c: #7cee95` (nuevo, antes electric #0000FF)
+- Aliases `--brand-a/b/c` añadidos (prefijo decorativo)
+- Legacy aliases mantenidos: `--color-cyan` → brand-a, `--color-magenta` → brand-b, `--color-electric` → brand-c
+- Paleta de marca: yellow + brand-a/b/c (4 colores, nombres genéricos)
+
+### Correcciones
+- `.c-code__body code`: añadido `border: none` (el borde base del `code` element sangraba sobre fondo oscuro)
+- `.notification h4/h5/h6`: título reducido de `--text-medium` a `--text-small` con peso bold
+- `.hero-subtitle-master`: peso cambiado de light a normal (light ilegible en text-medium)
+
+### Documentación
+- CHANGELOG, README, guia-decisiones, css.md actualizados
+- Showcase y index.html reflejan los cambios
+
+---
+
 ## [v3.0.0] - 2026-04-12 — Consolidación y síntesis
 
 ### Tokens nuevos
